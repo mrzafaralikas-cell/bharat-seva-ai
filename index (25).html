@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="hi" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BHARAT SEVA AI — Bihar Digital Service Platform</title>
+  <style>
+    :root { --primary:#0B3D91; --accent:#D97706; --bg:#F4F7FB; --card:#FFFFFF; --text:#1E293B; --muted:#475569; --border:#DCE4F0; --green:#15803D; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.55; }
+    .topbar { background:var(--primary); color:#fff; font-size:13px; text-align:center; padding:8px 12px; }
+    header { background:#fff; border-bottom:1px solid var(--border); position:sticky; top:0; z-index:10; }
+    .nav { max-width:1040px; margin:0 auto; padding:12px 16px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; }
+    .brand { display:flex; align-items:center; gap:10px; }
+    .logo { width:40px; height:40px; border-radius:10px; background:linear-gradient(135deg,var(--primary),#1D4ED8); color:#fff; font-weight:800; font-size:16px; display:grid; place-items:center; flex-shrink:0; }
+    .brand h1 { font-size:18px; color:var(--primary); line-height:1.15; }
+    .brand p { font-size:12px; color:var(--muted); }
+    .langs { display:flex; gap:6px; }
+    .lang-btn { border:1px solid var(--border); background:#fff; color:var(--text); padding:6px 12px; border-radius:8px; font-size:13px; font-weight:600; cursor:pointer; }
+    .lang-btn.active { background:var(--primary); color:#fff; border-color:var(--primary); }
+    .hero { max-width:1040px; margin:18px auto 0; padding:0 16px; }
+    .hero-box { background:linear-gradient(135deg,#0B3D91 0%,#1E40AF 100%); color:#fff; border-radius:16px; padding:28px 20px; }
+    .badge { display:inline-block; background:rgba(255,255,255,0.16); border:1px solid rgba(255,255,255,0.3); padding:4px 12px; border-radius:999px; font-size:12px; font-weight:600; margin-bottom:12px; }
+    .hero h2 { font-size:24px; line-height:1.3; margin-bottom:10px; }
+    .hero p { font-size:15px; opacity:0.94; max-width:680px; margin-bottom:18px; }
+    .btns { display:flex; flex-wrap:wrap; gap:10px; }
+    .btn { display:inline-block; text-decoration:none; padding:10px 18px; border-radius:10px; font-weight:600; font-size:14px; }
+    .btn-primary { background:var(--accent); color:#fff; }
+    .btn-light { background:#fff; color:var(--primary); }
+    main { max-width:1040px; margin:0 auto; padding:20px 16px 36px; }
+    .section-title { font-size:19px; color:var(--primary); margin:18px 0 12px; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:12px; }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:16px; }
+    .card h3 { font-size:16px; margin-bottom:6px; color:var(--text); }
+    .card p { font-size:13.5px; color:var(--muted); }
+    .trust-strip { display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:10px; margin-top:16px; }
+    .trust { background:#fff; border-inline-start:4px solid var(--green); border-radius:10px; padding:12px 14px; font-size:13px; font-weight:600; box-shadow:0 1px 2px rgba(0,0,0,0.03); }
+    .note { background:#FFFBEB; border:1px solid #FCD34D; color:#92400E; padding:12px 14px; border-radius:10px; font-size:13px; margin-top:12px; }
+    .controls { display:flex; flex-wrap:wrap; gap:10px; margin-bottom:12px; }
+    .controls input, .controls select { flex:1; min-width:180px; padding:10px 12px; border:1px solid var(--border); border-radius:10px; font-size:14px; background:#fff; color:var(--text); }
+    .dist-count { font-size:13px; color:var(--muted); margin-bottom:10px; font-weight:600; }
+    .dist-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(155px,1fr)); gap:10px; }
+    .dist { background:#fff; border:1px solid var(--border); border-radius:10px; padding:10px 12px; }
+    .dist strong { display:block; font-size:14px; color:var(--primary); }
+    .dist span { font-size:12px; color:var(--muted); }
+    .security { background:#ECFDF5; border:1px solid #86EFAC; color:#14532D; border-radius:14px; padding:16px; margin-top:20px; }
+    .security h3 { font-size:16px; margin-bottom:6px; }
+    .security p { font-size:13.5px; margin-bottom:6px; }
+    footer { background:#0F172A; color:#CBD5E1; text-align:center; padding:18px 16px; font-size:12.5px; }
+    footer strong { color:#fff; }
+  </style>
+</head>
+<body>
+  <div class="topbar" id="topbarText">केवल बिहार राज्य (38 जिले) के लिए | ऑनलाइन डिजिटल सेवा सहायता प्लेटफ़ॉर्म</div>
+
+  <header>
+    <div class="nav">
+      <div class="brand">
+        <div class="logo">BS</div>
+        <div>
+          <h1>BHARAT SEVA AI</h1>
+          <p id="brandSub">Bihar Only • 38 Districts</p>
+        </div>
+      </div>
+      <div class="langs" role="group" aria-label="Language">
+        <button class="lang-btn active" type="button" data-lang="hi">हिंदी</button>
+        <button class="lang-btn" type="button" data-lang="en">English</button>
+        <button class="lang-btn" type="button" data-lang="ur">اردو</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-box">
+      <span class="badge" id="heroBadge">Phase 2 • वेबसाइट प्रीव्यू</span>
+      <h2 id="heroTitle">बिहार की डिजिटल सेवा सहायता — अब एक ही जगह, सरल भाषा में</h2>
+      <p id="heroDesc">प्रमाण पत्र, सरकारी योजनाओं की जानकारी, भर्ती फॉर्म सहायता और दस्तावेज़ सेवाओं के लिए बिहार के सभी 38 जिलों हेतु तैयार एक सुरक्षित और तेज़ प्लेटफ़ॉर्म।</p>
+      <div class="btns">
+        <a href="#services" class="btn btn-primary" id="btnServices">सेवा श्रेणियाँ देखें</a>
+        <a href="#districts" class="btn btn-light" id="btnDistricts">बिहार के 38 जिले</a>
+      </div>
+    </div>
+
+    <div class="trust-strip">
+      <div class="trust" id="trust1">केवल बिहार राज्य (38 जिले)</div>
+      <div class="trust" id="trust2">3 भाषाएँ: हिंदी • English • اردو</div>
+      <div class="trust" id="trust3">कोई OTP या Password संग्रह नहीं</div>
+      <div class="trust" id="trust4">मोबाइल के लिए तेज़ व सुरक्षित</div>
+    </div>
+  </section>
+
+  <main>
+    <section id="services">
+      <h2 class="section-title" id="servicesTitle">प्रमुख सेवा श्रेणियाँ</h2>
+      <div class="grid">
+        <div class="card"><h3 id="s1t">प्रमाण पत्र सहायता</h3><p id="s1d">जाति, आय, निवास आदि प्रमाण पत्रों से जुड़ी प्रक्रिया व दस्तावेज़ मार्गदर्शन।</p></div>
+        <div class="card"><h3 id="s2t">सरकारी योजना जानकारी</h3><p id="s2d">बिहार व केंद्र सरकार की योजनाओं की पात्रता और आवेदन जानकारी।</p></div>
+        <div class="card"><h3 id="s3t">जॉब एवं भर्ती सहायता</h3><p id="s3d">ऑनलाइन फॉर्म भरने, योग्यता समझने और दस्तावेज़ तैयारी में सहायता।</p></div>
+        <div class="card"><h3 id="s4t">दस्तावेज़ व डिजिटल सहायता</h3><p id="s4d">फॉर्म टेम्पलेट, PDF सुधार, रिज़्यूमे और सामान्य ऑनलाइन सहायता।</p></div>
+      </div>
+      <div class="note" id="servicesNote">सूचना: अभी यह वेबसाइट Phase 2 (Frontend Preview) में है। सत्यापित सरकारी लिंक, सेवा शुल्क, ऑनलाइन आवेदन फॉर्म और WhatsApp सहायता अगले Steps में जोड़े जाएँगे।</div>
+    </section>
+
+    <section id="districts">
+      <h2 class="section-title" id="districtsTitle">बिहार के सभी 38 जिले</h2>
+      <div class="controls">
+        <input type="search" id="distSearch" placeholder="जिला खोजें (जैसे: Patna, पटना, Gaya)...">
+        <select id="divFilter">
+          <option value="ALL">सभी 9 प्रमंडल</option>
+        </select>
+      </div>
+      <div class="dist-count" id="distCount">कुल 38 जिले दिख रहे हैं</div>
+      <div class="dist-grid" id="distGrid"></div>
+    </section>
+
+    <section class="security">
+      <h3 id="secTitle">सुरक्षा नीति और अस्वीकरण</h3>
+      <p id="secP1">BHARAT SEVA AI किसी भी उपयोगकर्ता का Aadhaar OTP, Bank OTP, UPI PIN या Password न तो मांगता है और न ही सेव करता है।</p>
+      <p id="secP2">अस्वीकरण: यह एक निजी डिजिटल सहायता प्लेटफ़ॉर्म है — यह कोई सरकारी वेबसाइट या सरकारी विभाग नहीं है।</p>
+    </section>
+  </main>
+
+  <footer>
+    <strong>BHARAT SEVA AI</strong><br>
+    <span id="footerCopy">© 2026 BHARAT SEVA AI | केवल बिहार राज्य (38 जिले) | Version 1.0.0-phase2</span>
+  </footer>
+
+  <script>
+    const DISTRICTS = [
+      { id:'BS-DIST-01', hi:'पटना', en:'Patna', divHi:'पटना', divEn:'Patna' },
+      { id:'BS-DIST-02', hi:'नालंदा', en:'Nalanda', divHi:'पटना', divEn:'Patna' },
+      { id:'BS-DIST-03', hi:'भोजपुर', en:'Bhojpur', divHi:'पटना', divEn:'Patna' },
+      { id:'BS-DIST-04', hi:'बक्सर', en:'Buxar', divHi:'पटना', divEn:'Patna' },
+      { id:'BS-DIST-05', hi:'रोहतास', en:'Rohtas', divHi:'पटना', divEn:'Patna' },
+      { id:'BS-DIST-06', hi:'कैमूर', en:'Kaimur', divHi:'पटना', divEn:'Patna' },
+      { id:'BS-DIST-07', hi:'गया', en:'Gaya', divHi:'मगध', divEn:'Magadh' },
+      { id:'BS-DIST-08', hi:'नवादा', en:'Nawada', divHi:'मगध', divEn:'Magadh' },
+      { id:'BS-DIST-09', hi:'औरंगाबाद', en:'Aurangabad', divHi:'मगध', divEn:'Magadh' },
+      { id:'BS-DIST-10', hi:'जहानाबाद', en:'Jehanabad', divHi:'मगध', divEn:'Magadh' },
+      { id:'BS-DIST-11', hi:'अरवल', en:'Arwal', divHi:'मगध', divEn:'Magadh' },
+      { id:'BS-DIST-12', hi:'मुजफ्फरपुर', en:'Muzaffarpur', divHi:'तिरहुत', divEn:'Tirhut' },
+      { id:'BS-DIST-13', hi:'वैशाली', en:'Vaishali', divHi:'तिरहुत', divEn:'Tirhut' },
+      { id:'BS-DIST-14', hi:'सीतामढ़ी', en:'Sitamarhi', divHi:'तिरहुत', divEn:'Tirhut' },
+      { id:'BS-DIST-15', hi:'शिवहर', en:'Sheohar', divHi:'तिरहुत', divEn:'Tirhut' },
+      { id:'BS-DIST-16', hi:'पूर्वी चंपारण', en:'East Champaran', divHi:'तिरहुत', divEn:'Tirhut' },
+      { id:'BS-DIST-17', hi:'पश्चिमी चंपारण', en:'West Champaran', divHi:'तिरहुत', divEn:'Tirhut' },
+      { id:'BS-DIST-18', hi:'सारण', en:'Saran', divHi:'सारण', divEn:'Saran' },
+      { id:'BS-DIST-19', hi:'सिवान', en:'Siwan', divHi:'सारण', divEn:'Saran' },
+      { id:'BS-DIST-20', hi:'गोपालगंज', en:'Gopalganj', divHi:'सारण', divEn:'Saran' },
+      { id:'BS-DIST-21', hi:'दरभंगा', en:'Darbhanga', divHi:'दरभंगा', divEn:'Darbhanga' },
+      { id:'BS-DIST-22', hi:'मधुबनी', en:'Madhubani', divHi:'दरभंगा', divEn:'Darbhanga' },
+      { id:'BS-DIST-23', hi:'समस्तीपुर', en:'Samastipur', divHi:'दरभंगा', divEn:'Darbhanga' },
+      { id:'BS-DIST-24', hi:'बेगूसराय', en:'Begusarai', divHi:'मुंगेर', divEn:'Munger' },
+      { id:'BS-DIST-25', hi:'खगड़िया', en:'Khagaria', divHi:'मुंगेर', divEn:'Munger' },
+      { id:'BS-DIST-26', hi:'मुंगेर', en:'Munger', divHi:'मुंगेर', divEn:'Munger' },
+      { id:'BS-DIST-27', hi:'जमुई', en:'Jamui', divHi:'मुंगेर', divEn:'Munger' },
+      { id:'BS-DIST-28', hi:'लखीसराय', en:'Lakhisarai', divHi:'मुंगेर', divEn:'Munger' },
+      { id:'BS-DIST-29', hi:'शेखपुरा', en:'Sheikhpura', divHi:'मुंगेर', divEn:'Munger' },
+      { id:'BS-DIST-30', hi:'भागलपुर', en:'Bhagalpur', divHi:'भागलपुर', divEn:'Bhagalpur' },
+      { id:'BS-DIST-31', hi:'बांका', en:'Banka', divHi:'भागलपुर', divEn:'Bhagalpur' },
+      { id:'BS-DIST-32', hi:'पूर्णिया', en:'Purnia', divHi:'पूर्णिया', divEn:'Purnia' },
+      { id:'BS-DIST-33', hi:'कटिहार', en:'Katihar', divHi:'पूर्णिया', divEn:'Purnia' },
+      { id:'BS-DIST-34', hi:'अररिया', en:'Araria', divHi:'पूर्णिया', divEn:'Purnia' },
+      { id:'BS-DIST-35', hi:'किशनगंज', en:'Kishanganj', divHi:'पूर्णिया', divEn:'Purnia' },
+      { id:'BS-DIST-36', hi:'मधेपुरा', en:'Madhepura', divHi:'कोसी', divEn:'Kosi' },
+      { id:'BS-DIST-37', hi:'सहरसा', en:'Saharsa', divHi:'कोसी', divEn:'Kosi' },
+      { id:'BS-DIST-38', hi:'सुपौल', en:'Supaul', divHi:'कोसी', divEn:'Kosi' }
+    ];
+
+    const TEXT = {
+      hi: {
+        dir:'ltr', topbar:'केवल बिहार राज्य (38 जिले) के लिए | ऑनलाइन डिजिटल सेवा सहायता प्लेटफ़ॉर्म',
+        sub:'केवल बिहार • 38 जिले', badge:'Phase 2 • वेबसाइट प्रीव्यू',
+        heroTitle:'बिहार की डिजिटल सेवा सहायता — अब एक ही जगह, सरल भाषा में',
+        heroDesc:'प्रमाण पत्र, सरकारी योजनाओं की जानकारी, भर्ती फॉर्म सहायता और दस्तावेज़ सेवाओं के लिए बिहार के सभी 38 जिलों हेतु तैयार एक सुरक्षित और तेज़ प्लेटफ़ॉर्म।',
+        btnServices:'सेवा श्रेणियाँ देखें', btnDistricts:'बिहार के 38 जिले',
+        t1:'केवल बिहार राज्य (38 जिले)', t2:'3 भाषाएँ: हिंदी • English • اردو', t3:'कोई OTP या Password संग्रह नहीं', t4:'मोबाइल के लिए तेज़ व सुरक्षित',
+        servicesTitle:'प्रमुख सेवा श्रेणियाँ',
+        s1t:'प्रमाण पत्र सहायता', s1d:'जाति, आय, निवास आदि प्रमाण पत्रों से जुड़ी प्रक्रिया व दस्तावेज़ मार्गदर्शन।',
+        s2t:'सरकारी योजना जानकारी', s2d:'बिहार व केंद्र सरकार की योजनाओं की पात्रता और आवेदन जानकारी।',
+        s3t:'जॉब एवं भर्ती सहायता', s3d:'ऑनलाइन फॉर्म भरने, योग्यता समझने और दस्तावेज़ तैयारी में सहायता।',
+        s4t:'दस्तावेज़ व डिजिटल सहायता', s4d:'फॉर्म टेम्पलेट, PDF सुधार, रिज़्यूमे और सामान्य ऑनलाइन सहायता।',
+        servicesNote:'सूचना: अभी यह वेबसाइट Phase 2 (Frontend Preview) में है। सत्यापित सरकारी लिंक, सेवा शुल्क, ऑनलाइन आवेदन फॉर्म और WhatsApp सहायता अगले Steps में जोड़े जाएँगे।',
+        districtsTitle:'बिहार के सभी 38 जिले', searchPH:'जिला खोजें (जैसे: Patna, पटना, Gaya)...',
+        allDiv:'सभी 9 प्रमंडल', count:(n)=>'कुल '+n+' जिले दिख रहे हैं',
+        secTitle:'सुरक्षा नीति और अस्वीकरण',
+        secP1:'BHARAT SEVA AI किसी भी उपयोगकर्ता का Aadhaar OTP, Bank OTP, UPI PIN या Password न तो मांगता है और न ही सेव करता है।',
+        secP2:'अस्वीकरण: यह एक निजी डिजिटल सहायता प्लेटफ़ॉर्म है — यह कोई सरकारी वेबसाइट या सरकारी विभाग नहीं है।',
+        footer:'© 2026 BHARAT SEVA AI | केवल बिहार राज्य (38 जिले) | Version 1.0.0-phase2'
+      },
+      en: {
+        dir:'ltr', topbar:'Bihar State Only (38 Districts) | Online Digital Service Assistance Platform',
+        sub:'Bihar Only • 38 Districts', badge:'Phase 2 • Website Preview',
+        heroTitle:'Bihar Digital Service Assistance — Simple, Clear & Mobile-First',
+        heroDesc:'A fast, secure platform built exclusively for all 38 districts of Bihar for certificate guidance, government scheme info, recruitment form assistance, and digital document help.',
+        btnServices:'View Service Categories', btnDistricts:'All 38 Bihar Districts',
+        t1:'Bihar State Only (38 Districts)', t2:'3 Languages: हिंदी • English • اردو', t3:'No OTP or Password Stored', t4:'Fast & Mobile-Friendly',
+        servicesTitle:'Main Service Categories',
+        s1t:'Certificate Assistance', s1d:'Process and document guidance for caste, income, residence, and other certificates.',
+        s2t:'Govt Scheme Information', s2d:'Eligibility details and application guidance for Bihar and central schemes.',
+        s3t:'Job & Exam Form Help', s3d:'Support with understanding eligibility, documents, and online form preparation.',
+        s4t:'Document & Digital Help', s4d:'Form templates, PDF cleanup, resumes, and general online assistance.',
+        servicesNote:'Note: This website is currently in Phase 2 (Frontend Preview). Verified official links, fee details, online application forms, and WhatsApp support will be added in upcoming steps.',
+        districtsTitle:'All 38 Districts of Bihar', searchPH:'Search district (e.g., Patna, Gaya, Supaul)...',
+        allDiv:'All 9 Divisions', count:(n)=>'Showing '+n+' districts',
+        secTitle:'Security Policy & Disclaimer',
+        secP1:'BHARAT SEVA AI never asks for or stores Aadhaar OTP, Bank OTP, UPI PIN, or plain-text passwords.',
+        secP2:'Disclaimer: This is a private digital assistance platform — not an official government website or department.',
+        footer:'© 2026 BHARAT SEVA AI | Bihar State Only (38 Districts) | Version 1.0.0-phase2'
+      },
+      ur: {
+        dir:'rtl', topbar:'صرف ریاست بہار (38 اضلاع) کے لیے | آن لائن ڈیجیٹل سروس معاون پلیٹ فارم',
+        sub:'صرف بہار • 38 اضلاع', badge:'Phase 2 • ویب سائٹ پری ویو',
+        heroTitle:'بہار کی ڈیجیٹل سروس رہنمائی — ایک ہی جگہ، آسان زبان میں',
+        heroDesc:'سرٹیفکیٹ رہنمائی، سرکاری اسکیموں کی معلومات، ملازمت کے فارم میں مدد اور دستاویز خدمات کے لیے بہار کے تمام 38 اضلاع کا محفوظ اور تیز پلیٹ فارم۔',
+        btnServices:'سروس کی اقسام دیکھیں', btnDistricts:'بہار کے 38 اضلاع',
+        t1:'صرف ریاست بہار (38 اضلاع)', t2:'3 زبانیں: हिंदी • English • اردو', t3:'کوئی OTP یا Password محفوظ نہیں', t4:'موبائل کے لیے تیز اور محفوظ',
+        servicesTitle:'اہم سروس کی اقسام',
+        s1t:'سرٹیفکیٹ میں مدد', s1d:'ذات، آمدنی، رہائش اور دیگر سرٹیفکیٹس کی کارروائی اور دستاویزات کی رہنمائی۔',
+        s2t:'سرکاری اسکیم معلومات', s2d:'بہار اور مرکزی حکومت کی اسکیموں کی اہلیت اور درخواست کی معلومات۔',
+        s3t:'ملازمت اور فارم میں مدد', s3d:'اہلیت سمجھنے، دستاویزات تیار کرنے اور آن لائن فارم میں رہنمائی۔',
+        s4t:'دستاویز اور ڈیجیٹل مدد', s4d:'فارم ٹیمپلیٹس، PDF درستگی، ریزیومے اور عام آن لائن مدد۔',
+        servicesNote:'اطلاع: یہ ویب سائٹ فی الحال Phase 2 (پری ویو) میں ہے۔ تصدیق شدہ سرکاری لنکس، فیس کی تفصیل، آن لائن فارم اور WhatsApp مدد اگلے مراحل میں شامل کیے جائیں گے۔',
+        districtsTitle:'بہار کے تمام 38 اضلاع', searchPH:'ضلع تلاش کریں (مثال: Patna, Gaya)...',
+        allDiv:'تمام 9 ڈویژن', count:(n)=>'کل '+n+' اضلاع نظر آ رہے ہیں',
+        secTitle:'سیکیورٹی پالیسی اور وضاحت',
+        secP1:'BHARAT SEVA AI کسی بھی صارف کا Aadhaar OTP، Bank OTP، UPI PIN یا Password نہیں مانگتا اور نہ ہی محفوظ کرتا ہے۔',
+        secP2:'وضاحت: یہ ایک نجی ڈیجیٹل معاون پلیٹ فارم ہے — یہ کوئی سرکاری ویب سائٹ یا سرکاری محکمہ نہیں ہے۔',
+        footer:'© 2026 BHARAT SEVA AI | صرف ریاست بہار (38 اضلاع) | Version 1.0.0-phase2'
+      }
+    };
+
+    let currentLang = 'hi';
+    const byId = (id) => document.getElementById(id);
+
+    function populateDivisions() {
+      const sel = byId('divFilter');
+      const prev = sel.value || 'ALL';
+      const divs = [...new Set(DISTRICTS.map(d => d.divEn))];
+      sel.innerHTML = '';
+      const allOpt = document.createElement('option');
+      allOpt.value = 'ALL';
+      allOpt.textContent = TEXT[currentLang].allDiv;
+      sel.appendChild(allOpt);
+      divs.forEach(divEn => {
+        const sample = DISTRICTS.find(d => d.divEn === divEn);
+        const opt = document.createElement('option');
+        opt.value = divEn;
+        opt.textContent = currentLang === 'hi' ? sample.divHi + ' (' + divEn + ')' : divEn;
+        sel.appendChild(opt);
+      });
+      sel.value = divs.includes(prev) ? prev : 'ALL';
+    }
+
+    function renderDistricts() {
+      const q = byId('distSearch').value.trim().toLowerCase();
+      const div = byId('divFilter').value;
+      const list = DISTRICTS.filter(d => {
+        const okDiv = div === 'ALL' || d.divEn === div;
+        const okQ = !q || d.hi.toLowerCase().includes(q) || d.en.toLowerCase().includes(q) || d.divEn.toLowerCase().includes(q) || d.divHi.toLowerCase().includes(q);
+        return okDiv && okQ;
+      });
+      byId('distCount').textContent = TEXT[currentLang].count(list.length);
+      const grid = byId('distGrid');
+      grid.innerHTML = '';
+      list.forEach(d => {
+        const card = document.createElement('div');
+        card.className = 'dist';
+        const title = document.createElement('strong');
+        title.textContent = currentLang === 'hi' ? d.hi : d.en;
+        if (currentLang === 'ur') title.dir = 'ltr';
+        const sub = document.createElement('span');
+        sub.textContent = (currentLang === 'hi' ? d.divHi : d.divEn) + ' • ' + d.id;
+        sub.dir = 'ltr';
+        card.appendChild(title);
+        card.appendChild(sub);
+        grid.appendChild(card);
+      });
+    }
+
+    function applyLang(lang) {
+      currentLang = lang;
+      const t = TEXT[lang];
+      document.documentElement.lang = lang;
+      document.documentElement.dir = t.dir;
+      byId('topbarText').textContent = t.topbar;
+      byId('brandSub').textContent = t.sub;
+      byId('heroBadge').textContent = t.badge;
+      byId('heroTitle').textContent = t.heroTitle;
+      byId('heroDesc').textContent = t.heroDesc;
+      byId('btnServices').textContent = t.btnServices;
+      byId('btnDistricts').textContent = t.btnDistricts;
+      byId('trust1').textContent = t.t1;
+      byId('trust2').textContent = t.t2;
+      byId('trust3').textContent = t.t3;
+      byId('trust4').textContent = t.t4;
+      byId('servicesTitle').textContent = t.servicesTitle;
+      byId('s1t').textContent = t.s1t; byId('s1d').textContent = t.s1d;
+      byId('s2t').textContent = t.s2t; byId('s2d').textContent = t.s2d;
+      byId('s3t').textContent = t.s3t; byId('s3d').textContent = t.s3d;
+      byId('s4t').textContent = t.s4t; byId('s4d').textContent = t.s4d;
+      byId('servicesNote').textContent = t.servicesNote;
+      byId('districtsTitle').textContent = t.districtsTitle;
+      byId('distSearch').placeholder = t.searchPH;
+      byId('secTitle').textContent = t.secTitle;
+      byId('secP1').textContent = t.secP1;
+      byId('secP2').textContent = t.secP2;
+      byId('footerCopy').textContent = t.footer;
+      document.querySelectorAll('.lang-btn').forEach(b => b.classList.toggle('active', b.dataset.lang === lang));
+      populateDivisions();
+      renderDistricts();
+    }
+
+    document.querySelectorAll('.lang-btn').forEach(btn => {
+      btn.addEventListener('click', () => applyLang(btn.dataset.lang));
+    });
+    byId('distSearch').addEventListener('input', renderDistricts);
+    byId('divFilter').addEventListener('change', renderDistricts);
+    applyLang('hi');
+  </script>
+</body>
+</html>
