@@ -1,0 +1,1202 @@
+<!DOCTYPE html>
+<html lang="hi" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0F2C6B">
+  <title>BHARAT SEVA AI — Bihar Digital Service Desk</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #F3F6FB;
+      --surface: #FFFFFF;
+      --surface-soft: #F8FAFC;
+      --primary: #123B8D;
+      --primary-deep: #0B2559;
+      --primary-bright: #2563EB;
+      --primary-tint: #EEF4FF;
+      --accent: #F59E0B;
+      --text: #0F172A;
+      --text-soft: #475569;
+      --text-muted: #64748B;
+      --border: rgba(15, 23, 42, 0.09);
+      --green: #0F766E;
+      --green-bg: #ECFDF5;
+      --danger: #B91C1C;
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --shadow-sm: 0 2px 10px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 10px 30px rgba(15, 23, 42, 0.08);
+      --shadow-hero: 0 18px 40px rgba(11, 37, 89, 0.24);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "Plus Jakarta Sans", "Noto Sans Devanagari", "Noto Sans Arabic", system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Glass Sticky Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+    .header-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 11px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: inherit; min-width: 0; }
+    .logo {
+      width: 38px; height: 38px; border-radius: 12px;
+      background: linear-gradient(135deg, #1E40AF 0%, #0B2559 100%);
+      color: #fff; font-weight: 800; font-size: 14px; letter-spacing: 0.4px;
+      display: grid; place-items: center; flex-shrink: 0;
+      box-shadow: 0 6px 14px rgba(18, 59, 141, 0.25);
+    }
+    .brand-text h1 { font-size: 15.5px; font-weight: 800; color: var(--primary-deep); letter-spacing: -0.2px; line-height: 1.15; white-space: nowrap; }
+    .brand-text p { font-size: 11.5px; color: var(--text-muted); font-weight: 500; white-space: nowrap; }
+    .lang-switch { display: inline-flex; background: #EEF2F7; padding: 3px; border-radius: 999px; gap: 2px; flex-shrink: 0; }
+    .lang-btn {
+      border: none; background: transparent; color: var(--text-soft);
+      font-family: inherit; font-size: 12px; font-weight: 600;
+      padding: 5px 10px; border-radius: 999px; cursor: pointer; transition: all 0.2s ease; white-space: nowrap;
+    }
+    .lang-btn.active { background: #fff; color: var(--primary-deep); box-shadow: 0 2px 6px rgba(15, 23, 42, 0.1); }
+
+    /* Container */
+    .container { width: 100%; max-width: 960px; margin: 0 auto; padding: 16px 16px 32px; flex: 1; }
+
+    /* Sleek Hero */
+    .hero {
+      position: relative; overflow: hidden;
+      background:
+        radial-gradient(circle at 88% 12%, rgba(245, 158, 11, 0.28) 0%, transparent 42%),
+        radial-gradient(circle at 15% 95%, rgba(56, 189, 248, 0.22) 0%, transparent 48%),
+        linear-gradient(135deg, #0B2559 0%, #123B8D 58%, #1D4ED8 100%);
+      color: #fff; border-radius: var(--radius-lg); padding: 24px 20px;
+      box-shadow: var(--shadow-hero); margin-bottom: 16px;
+    }
+    .hero-pill {
+      display: inline-flex; align-items: center; gap: 7px;
+      background: rgba(255, 255, 255, 0.14); border: 1px solid rgba(255, 255, 255, 0.24);
+      padding: 4px 11px; border-radius: 999px; font-size: 11.5px; font-weight: 600; margin-bottom: 11px;
+    }
+    .hero-dot { width: 7px; height: 7px; border-radius: 50%; background: #4ADE80; box-shadow: 0 0 0 3px rgba(74, 222, 128, 0.25); }
+    .hero h2 { font-size: clamp(20px, 3.2vw, 27px); font-weight: 800; line-height: 1.28; letter-spacing: -0.3px; max-width: 650px; margin-bottom: 7px; }
+    .hero-desc { font-size: 13.5px; color: rgba(255, 255, 255, 0.88); max-width: 600px; margin-bottom: 16px; }
+    .hero-search {
+      display: flex; align-items: center; gap: 8px;
+      background: #fff; border-radius: 13px; padding: 6px 8px 6px 12px;
+      max-width: 540px; box-shadow: 0 8px 20px rgba(0, 0, 0, 0.16);
+    }
+    [dir="rtl"] .hero-search { padding: 6px 12px 6px 8px; }
+    .hero-search svg { width: 18px; height: 18px; color: var(--text-muted); flex-shrink: 0; }
+    .hero-search input { border: none; outline: none; background: transparent; width: 100%; font-size: 14px; font-family: inherit; color: var(--text); padding: 6px 0; }
+    .hero-search button { border: none; background: #E2E8F0; color: #334155; font-size: 15px; font-weight: 700; width: 30px; height: 30px; border-radius: 8px; cursor: pointer; flex-shrink: 0; }
+
+    /* Desktop Segmented Tabs */
+    .app-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; background: #E6ECF5; padding: 5px; border-radius: 14px; margin-bottom: 18px; }
+    .app-tab {
+      border: none; background: transparent; color: var(--text-soft);
+      font-family: inherit; font-size: 13px; font-weight: 700;
+      padding: 10px 8px; border-radius: 10px; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center; gap: 7px; transition: all 0.2s ease;
+    }
+    .app-tab svg { width: 16px; height: 16px; flex-shrink: 0; }
+    .app-tab.active { background: #fff; color: var(--primary-deep); box-shadow: 0 3px 10px rgba(15, 23, 42, 0.08); }
+
+    /* View Panels */
+    .view-panel { display: none; animation: fadeUp 0.2s ease; }
+    .view-panel.active { display: block; }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* Category Tiles */
+    .cat-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 18px; }
+    .cat-tile {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md);
+      padding: 13px 12px; text-align: start; cursor: pointer;
+      display: flex; flex-direction: column; gap: 8px;
+      font-family: inherit; color: var(--text); box-shadow: var(--shadow-sm);
+      transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+    .cat-tile:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
+    .cat-tile.active { border-color: var(--primary-bright); background: var(--primary-tint); box-shadow: 0 6px 18px rgba(37, 99, 235, 0.14); }
+    .cat-icon { width: 36px; height: 36px; border-radius: 10px; display: grid; place-items: center; flex-shrink: 0; }
+    .cat-icon svg { width: 19px; height: 19px; }
+    .ic-cert { background: #EFF6FF; color: #1D4ED8; }
+    .ic-scheme { background: #ECFDF5; color: #047857; }
+    .ic-job { background: #FFF7ED; color: #C2410C; }
+    .ic-doc { background: #F5F3FF; color: #6D28D9; }
+    .cat-tile-title { font-size: 13.5px; font-weight: 700; line-height: 1.25; }
+    .cat-tile-meta { font-size: 11.5px; color: var(--text-muted); font-weight: 500; }
+
+    /* Section Head */
+    .sec-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 11px; flex-wrap: wrap; }
+    .sec-head h3 { font-size: 16.5px; font-weight: 800; color: var(--text); }
+    .chip-btn {
+      border: 1px solid var(--border); background: #fff; color: var(--primary);
+      font-family: inherit; font-size: 12px; font-weight: 700;
+      padding: 6px 12px; border-radius: 999px; cursor: pointer;
+    }
+    .chip-btn:hover { background: var(--primary-tint); }
+
+    /* Minimal Single-Tap Service Cards */
+    .srv-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .srv-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md);
+      padding: 14px; display: flex; align-items: center; gap: 12px;
+      cursor: pointer; text-align: start; width: 100%;
+      font-family: inherit; color: var(--text); box-shadow: var(--shadow-sm);
+      transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+    .srv-card:hover { border-color: rgba(37, 99, 235, 0.35); box-shadow: var(--shadow-md); transform: translateY(-1px); }
+    .srv-body { flex: 1; min-width: 0; }
+    .srv-title { font-size: 14px; font-weight: 700; line-height: 1.3; color: var(--text); margin-bottom: 2px; }
+    .srv-sub { font-size: 12.2px; color: var(--text-muted); line-height: 1.36; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .srv-arrow { width: 28px; height: 28px; border-radius: 8px; background: var(--surface-soft); color: var(--primary); display: grid; place-items: center; flex-shrink: 0; }
+    .srv-arrow svg { width: 15px; height: 15px; }
+    [dir="rtl"] .srv-arrow svg { transform: scaleX(-1); }
+
+    .expand-wrap { text-align: center; margin-top: 14px; }
+    .btn-ghost {
+      border: 1px solid rgba(18, 59, 141, 0.22); background: #fff; color: var(--primary);
+      font-family: inherit; font-size: 13px; font-weight: 700;
+      padding: 10px 20px; border-radius: 999px; cursor: pointer; box-shadow: var(--shadow-sm);
+    }
+    .btn-ghost:hover { background: var(--primary-tint); }
+    .empty-box { grid-column: 1 / -1; background: #fff; border: 1px dashed var(--border); border-radius: var(--radius-md); padding: 24px 16px; text-align: center; color: var(--text-muted); font-size: 13.5px; }
+
+    /* Subtle Trust Chips */
+    .trust-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 20px; }
+    .trust-chip { display: inline-flex; align-items: center; gap: 6px; background: #fff; border: 1px solid var(--border); border-radius: 999px; padding: 6px 12px; font-size: 12px; font-weight: 600; color: var(--text-soft); }
+    .trust-chip svg { width: 14px; height: 14px; color: var(--green); flex-shrink: 0; }
+
+    /* Collapsible Safety Info */
+    details.safety-fold { margin-top: 14px; background: #fff; border: 1px solid var(--border); border-radius: var(--radius-md); overflow: hidden; }
+    details.safety-fold summary { list-style: none; cursor: pointer; padding: 12px 16px; display: flex; align-items: center; justify-content: space-between; font-size: 13px; font-weight: 700; color: var(--text-soft); }
+    details.safety-fold summary::-webkit-details-marker { display: none; }
+    .fold-body { padding: 11px 16px 14px; font-size: 12.8px; color: var(--text-muted); border-top: 1px solid var(--border); line-height: 1.55; }
+    .fold-body p + p { margin-top: 6px; }
+
+    /* Form & Districts Surface */
+    .panel-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 20px 18px; box-shadow: var(--shadow-sm); }
+    .panel-head { margin-bottom: 16px; }
+    .panel-head h3 { font-size: 18px; font-weight: 800; color: var(--primary-deep); margin-bottom: 4px; }
+    .panel-head p { font-size: 13px; color: var(--text-muted); }
+    .preview-pill { display: inline-block; background: #FFFBEB; color: #92400E; border: 1px solid #FDE68A; font-size: 11.5px; font-weight: 700; padding: 3px 10px; border-radius: 999px; margin-bottom: 8px; }
+
+    .form-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 13px; }
+    .field { display: flex; flex-direction: column; gap: 5px; }
+    .field.full { grid-column: 1 / -1; }
+    .field label { font-size: 12.8px; font-weight: 700; color: var(--text); }
+    .req { color: var(--danger); }
+    .field input, .field select, .field textarea {
+      width: 100%; padding: 11px 12px; border: 1px solid rgba(15, 23, 42, 0.14);
+      border-radius: 11px; font-size: 14px; background: #F8FAFC; color: var(--text); font-family: inherit;
+    }
+    .field input:focus, .field select:focus, .field textarea:focus { outline: none; background: #fff; border-color: var(--primary-bright); box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14); }
+    .field textarea { min-height: 76px; resize: vertical; }
+    .hint-safe { font-size: 11.8px; color: var(--green); font-weight: 600; }
+    .consent-row { display: flex; align-items: flex-start; gap: 10px; padding: 11px 12px; background: var(--surface-soft); border: 1px solid var(--border); border-radius: 11px; font-size: 12.6px; color: var(--text-soft); cursor: pointer; }
+    .consent-row input { width: 17px; height: 17px; margin-top: 2px; accent-color: var(--primary); flex-shrink: 0; }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+    .btn-primary {
+      border: none; background: linear-gradient(135deg, #123B8D 0%, #2563EB 100%);
+      color: #fff; font-family: inherit; font-size: 13.8px; font-weight: 700;
+      padding: 11px 20px; border-radius: 11px; cursor: pointer; box-shadow: 0 6px 16px rgba(37, 99, 235, 0.22);
+    }
+    .btn-secondary { border: 1px solid var(--border); background: #fff; color: var(--text-soft); font-family: inherit; font-size: 13.5px; font-weight: 700; padding: 11px 18px; border-radius: 11px; cursor: pointer; }
+    .form-error { display: none; background: #FEF2F2; border: 1px solid #FECACA; color: #991B1B; padding: 10px 12px; border-radius: 10px; font-size: 13px; font-weight: 600; margin-top: 12px; }
+    .form-result { display: none; background: var(--green-bg); border: 1px solid #A7F3D0; color: #064E3B; padding: 15px; border-radius: 13px; margin-top: 14px; }
+    .form-result h4 { font-size: 15px; margin-bottom: 4px; }
+    .form-result p { font-size: 12.6px; margin-bottom: 10px; }
+    .summary-pre { background: #fff; border: 1px solid #A7F3D0; border-radius: 9px; padding: 10px 12px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; white-space: pre-wrap; word-break: break-word; color: #0F172A; direction: ltr; text-align: left; }
+
+    /* Districts Explorer */
+    .dist-search { width: 100%; padding: 11px 13px; border: 1px solid rgba(15, 23, 42, 0.14); border-radius: 12px; font-size: 14px; font-family: inherit; background: #F8FAFC; color: var(--text); margin-bottom: 10px; }
+    .dist-search:focus { outline: none; background: #fff; border-color: var(--primary-bright); box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14); }
+    .div-scroll { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 10px; scrollbar-width: none; }
+    .div-scroll::-webkit-scrollbar { display: none; }
+    .div-chip { border: 1px solid var(--border); background: #F8FAFC; color: var(--text-soft); font-family: inherit; font-size: 12.2px; font-weight: 600; padding: 6px 12px; border-radius: 999px; cursor: pointer; white-space: nowrap; flex-shrink: 0; }
+    .div-chip.active { background: var(--primary); border-color: var(--primary); color: #fff; }
+    .dist-meta { font-size: 12.5px; color: var(--text-muted); font-weight: 600; margin-bottom: 10px; }
+    .dist-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+    .dist-card { border: 1px solid var(--border); background: #F8FAFC; border-radius: 11px; padding: 10px 11px; text-align: start; cursor: pointer; font-family: inherit; transition: all 0.15s ease; }
+    .dist-card:hover { background: var(--primary-tint); border-color: rgba(37, 99, 235, 0.35); }
+    .dist-card strong { display: block; font-size: 13px; color: var(--primary-deep); margin-bottom: 2px; }
+    .dist-card span { display: block; font-size: 11px; color: var(--text-muted); }
+
+    /* Modal Bottom Sheet */
+    .modal-overlay { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.56); backdrop-filter: blur(4px); z-index: 60; display: none; align-items: flex-end; justify-content: center; }
+    .modal-overlay.open { display: flex; }
+    .modal-sheet { background: #fff; width: 100%; max-width: 520px; max-height: 88vh; overflow-y: auto; border-radius: 22px 22px 0 0; padding: 18px 20px 24px; box-shadow: 0 -10px 40px rgba(0, 0, 0, 0.22); animation: slideUp 0.22s ease; }
+    @keyframes slideUp { from { transform: translateY(30px); opacity: 0.7; } to { transform: translateY(0); opacity: 1; } }
+    .sheet-grabber { width: 40px; height: 4px; background: #CBD5E1; border-radius: 999px; margin: 0 auto 14px; }
+    .modal-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+    .modal-cat { display: inline-block; font-size: 11px; font-weight: 700; color: var(--primary); background: var(--primary-tint); padding: 3px 9px; border-radius: 999px; margin-bottom: 6px; }
+    .modal-head h3 { font-size: 18px; font-weight: 800; color: var(--text); line-height: 1.28; }
+    .modal-close { border: 1px solid var(--border); background: var(--surface-soft); color: var(--text); width: 34px; height: 34px; border-radius: 10px; font-size: 20px; line-height: 1; cursor: pointer; flex-shrink: 0; }
+    .m-block { margin-bottom: 13px; }
+    .m-block h4 { font-size: 12.8px; font-weight: 700; color: var(--primary-deep); margin-bottom: 5px; }
+    .m-block p { font-size: 13.3px; color: var(--text-soft); }
+    .doc-list { list-style: none; display: grid; gap: 6px; }
+    .doc-list li { font-size: 13px; color: var(--text); background: var(--surface-soft); border: 1px solid var(--border); border-radius: 9px; padding: 8px 10px; display: flex; align-items: flex-start; gap: 8px; }
+    .doc-list li::before { content: "✓"; color: var(--green); font-weight: 800; flex-shrink: 0; }
+    .fee-strip { background: #F8FAFC; border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; font-size: 12.6px; color: var(--text-soft); }
+    .m-safe { font-size: 12.2px; color: var(--green); font-weight: 600; margin-top: 8px; }
+    .modal-actions { display: flex; gap: 10px; margin-top: 16px; }
+    .modal-actions .btn-primary { flex: 1; }
+
+    /* Footer */
+    footer { text-align: center; padding: 18px 16px 26px; font-size: 12px; color: var(--text-muted); }
+    footer strong { color: var(--primary-deep); font-weight: 800; }
+
+    /* Responsive */
+    @media (min-width: 681px) {
+      .modal-overlay { align-items: center; padding: 16px; }
+      .modal-sheet { border-radius: 20px; }
+      .sheet-grabber { display: none; }
+      .bottom-nav { display: none; }
+    }
+    @media (max-width: 680px) {
+      body { padding-bottom: 72px; }
+      .container { padding: 12px 12px 24px; }
+      .hero { padding: 20px 16px; border-radius: 18px; }
+      .cat-grid { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+      .srv-grid { grid-template-columns: 1fr; }
+      .form-grid { grid-template-columns: 1fr; }
+      .dist-grid { grid-template-columns: repeat(2, 1fr); }
+      .app-tabs { display: none; }
+      .bottom-nav {
+        display: grid; grid-template-columns: repeat(3, 1fr);
+        position: fixed; bottom: 0; inset-inline: 0; z-index: 40;
+        background: rgba(255, 255, 255, 0.96); backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px); border-top: 1px solid var(--border);
+        padding: 7px 10px calc(7px + env(safe-area-inset-bottom)); gap: 6px;
+        box-shadow: 0 -6px 20px rgba(15, 23, 42, 0.06);
+      }
+      .b-tab {
+        border: none; background: transparent; color: var(--text-muted);
+        font-family: inherit; font-size: 11px; font-weight: 700;
+        display: flex; flex-direction: column; align-items: center; gap: 3px;
+        padding: 6px 4px; border-radius: 11px; cursor: pointer;
+      }
+      .b-tab svg { width: 19px; height: 19px; }
+      .b-tab.active { color: var(--primary); background: var(--primary-tint); }
+      .header-inner { padding: 10px 12px; }
+      .brand-text h1 { font-size: 14.5px; }
+      .lang-btn { font-size: 11.5px; padding: 5px 8px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <a class="brand" id="brandHome" href="#top" aria-label="BHARAT SEVA AI">
+        <div class="logo">BS</div>
+        <div class="brand-text">
+          <h1>BHARAT SEVA AI</h1>
+          <p id="brandSub">केवल बिहार • 38 जिले</p>
+        </div>
+      </a>
+      <div class="lang-switch" role="group" aria-label="Language">
+        <button class="lang-btn active" type="button" data-lang="hi">हिंदी</button>
+        <button class="lang-btn" type="button" data-lang="en">EN</button>
+        <button class="lang-btn" type="button" data-lang="ur">اردو</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" id="top">
+    <section class="hero">
+      <div class="hero-pill">
+        <span class="hero-dot"></span>
+        <span id="heroBadge">बिहार डिजिटल सेवा सहायता</span>
+      </div>
+      <h2 id="heroTitle">सरकारी काम, फॉर्म और जानकारी — अब साफ़ और आसान</h2>
+      <p class="hero-desc" id="heroDesc">सही सेवा चुनें, ज़रूरी कागज़ देखें और सेकंडों में अपना अनुरोध तैयार करें।</p>
+      <div class="hero-search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        <input type="search" id="heroSearchInput" placeholder="सेवा खोजें (जैसे: जाति, राशन, जॉब)...">
+        <button type="button" id="heroSearchClear" style="display:none;" aria-label="Clear">×</button>
+      </div>
+    </section>
+
+    <nav class="app-tabs" aria-label="Sections">
+      <button type="button" class="app-tab active" data-view="services">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+        <span id="tabSrvLbl">सेवाएँ</span>
+      </button>
+      <button type="button" class="app-tab" data-view="request">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 15h6"/><path d="M9 11h3"/></svg>
+        <span id="tabReqLbl">अनुरोध फ़ॉर्म</span>
+      </button>
+      <button type="button" class="app-tab" data-view="districts">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 1 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        <span id="tabDistLbl">38 जिले</span>
+      </button>
+    </nav>
+
+    <section class="view-panel active" id="view-services">
+      <div class="cat-grid" id="catGrid"></div>
+      <div class="sec-head">
+        <h3 id="srvHeading">लोकप्रिय सेवाएँ</h3>
+        <button type="button" class="chip-btn" id="resetFilterBtn" style="display:none;">सभी देखें</button>
+      </div>
+      <div class="srv-grid" id="srvGrid"></div>
+      <div class="expand-wrap" id="expandWrap">
+        <button type="button" class="btn-ghost" id="toggleAllBtn">सभी 12 सेवाएँ देखें</button>
+      </div>
+      <div class="trust-row">
+        <div class="trust-chip">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          <span id="t1">कोई OTP / Password नहीं</span>
+        </div>
+        <div class="trust-chip">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+          <span id="t2">सभी 38 बिहार जिले</span>
+        </div>
+        <div class="trust-chip">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+          <span id="t3">हिंदी • English • اردو</span>
+        </div>
+      </div>
+      <details class="safety-fold">
+        <summary>
+          <span id="foldTitle">सुरक्षा नीति और ज़रूरी सूचना</span>
+          <span aria-hidden="true">⌄</span>
+        </summary>
+        <div class="fold-body">
+          <p id="secP1">BHARAT SEVA AI किसी भी उपयोगकर्ता का Aadhaar OTP, Bank OTP, UPI PIN या Password न तो मांगता है और न ही सेव करता है।</p>
+          <p id="secP2">अस्वीकरण: यह एक निजी डिजिटल सहायता प्लेटफ़ॉर्म है — यह कोई सरकारी वेबसाइट या सरकारी विभाग नहीं है।</p>
+        </div>
+      </details>
+    </section>
+
+    <section class="view-panel" id="view-request">
+      <div class="panel-card">
+        <div class="panel-head">
+          <span class="preview-pill" id="previewPill">प्रीव्यू मोड • डेटा अभी सेव नहीं होगा</span>
+          <h3 id="reqTitle">सेवा अनुरोध फ़ॉर्म</h3>
+          <p id="reqSub">अपनी सामान्य जानकारी भरें — अगले Step में इसे Google Sheet से जोड़ा जाएगा।</p>
+        </div>
+        <form id="inquiryForm" novalidate>
+          <div class="form-grid">
+            <div class="field">
+              <label for="inpName"><span id="lblName">पूरा नाम</span> <span class="req">*</span></label>
+              <input type="text" id="inpName" maxlength="80" placeholder="उदाहरण: राजू कुमार" required>
+            </div>
+            <div class="field">
+              <label for="inpPhone"><span id="lblPhone">मोबाइल / WhatsApp नंबर</span> <span class="req">*</span></label>
+              <input type="tel" id="inpPhone" inputmode="numeric" maxlength="10" placeholder="10 अंकों का मोबाइल नंबर" required>
+            </div>
+            <div class="field">
+              <label for="inpDistrict"><span id="lblDistrict">ज़िला (केवल बिहार)</span> <span class="req">*</span></label>
+              <select id="inpDistrict" required></select>
+            </div>
+            <div class="field">
+              <label for="inpArea" id="lblArea">प्रखंड / गाँव (वैकल्पिक)</label>
+              <input type="text" id="inpArea" maxlength="100" placeholder="अपना प्रखंड या गाँव लिखें">
+            </div>
+            <div class="field full">
+              <label for="inpService"><span id="lblService">सेवा चुनें</span> <span class="req">*</span></label>
+              <select id="inpService" required></select>
+            </div>
+            <div class="field full">
+              <label for="inpNotes" id="lblNotes">आपका प्रश्न (वैकल्पिक)</label>
+              <textarea id="inpNotes" maxlength="300" placeholder="केवल सेवा से जुड़ा सवाल लिखें"></textarea>
+              <div class="hint-safe" id="hintSafe">सुरक्षा नियम: यहाँ OTP, UPI PIN या Password कभी न लिखें।</div>
+            </div>
+            <div class="field full">
+              <label class="consent-row">
+                <input type="checkbox" id="inpConsent" required>
+                <span id="lblConsent">मैं सहमत हूँ कि मेरी जानकारी केवल सेवा सहायता हेतु उपयोग होगी। मैं कोई OTP, PIN या Password साझा नहीं कर रहा/रही हूँ।</span>
+              </label>
+            </div>
+          </div>
+          <div class="btn-row">
+            <button type="submit" class="btn-primary" id="btnSubmit">प्रीव्यू सारांश तैयार करें</button>
+            <button type="reset" class="btn-secondary" id="btnReset">साफ़ करें</button>
+          </div>
+        </form>
+        <div class="form-error" id="formError" role="alert"></div>
+        <div class="form-result" id="formResult" aria-live="polite">
+          <h4 id="resTitle">प्रीव्यू सारांश तैयार</h4>
+          <p id="resDesc">यह प्रीव्यू मोड है — यह डेटा किसी सर्वर या Google Sheet में सेव नहीं हुआ है।</p>
+          <pre class="summary-pre" id="resSummary"></pre>
+          <div class="btn-row" style="margin-top:10px;align-items:center;">
+            <button type="button" class="btn-primary" id="btnCopySummary">कॉपी करें</button>
+            <span id="copyStatus" style="font-size:12.5px;font-weight:700;"></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="view-panel" id="view-districts">
+      <div class="panel-card">
+        <div class="panel-head">
+          <h3 id="distTitle">बिहार के सभी 38 जिले</h3>
+          <p id="distSub">किसी भी ज़िले पर टैप करके सीधे सेवा अनुरोध शुरू करें।</p>
+        </div>
+        <input type="search" class="dist-search" id="distSearch" placeholder="ज़िला खोजें (जैसे: Patna, गया, Supaul)...">
+        <div class="div-scroll" id="divChips"></div>
+        <div class="dist-meta" id="distCount">कुल 38 जिले दिख रहे हैं</div>
+        <div class="dist-grid" id="distGrid"></div>
+      </div>
+    </section>
+  </main>
+
+  <nav class="bottom-nav" aria-label="Mobile Navigation">
+    <button type="button" class="b-tab active" data-view="services">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+      <span id="bSrvLbl">सेवाएँ</span>
+    </button>
+    <button type="button" class="b-tab" data-view="request">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 15h6"/><path d="M9 11h3"/></svg>
+      <span id="bReqLbl">अनुरोध</span>
+    </button>
+    <button type="button" class="b-tab" data-view="districts">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 1 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+      <span id="bDistLbl">38 जिले</span>
+    </button>
+  </nav>
+
+  <div class="modal-overlay" id="serviceModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-sheet">
+      <div class="sheet-grabber"></div>
+      <div class="modal-head">
+        <div>
+          <span class="modal-cat" id="modalCat"></span>
+          <h3 id="modalTitle"></h3>
+        </div>
+        <button type="button" class="modal-close" id="modalClose" aria-label="Close">×</button>
+      </div>
+      <div class="m-block">
+        <h4 id="mLblWho">कौन आवेदन / सहायता ले सकता है?</h4>
+        <p id="modalWho"></p>
+      </div>
+      <div class="m-block">
+        <h4 id="mLblDocs">ज़रूरी दस्तावेज़ चेकलिस्ट</h4>
+        <ul class="doc-list" id="modalDocs"></ul>
+      </div>
+      <div class="m-block">
+        <h4 id="mLblFee">शुल्क स्थिति</h4>
+        <div class="fee-strip" id="modalFee"></div>
+        <p class="m-safe" id="modalSafe"></p>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn-primary" id="modalRequestBtn">इस सेवा का अनुरोध करें</button>
+        <button type="button" class="btn-secondary" id="modalCancelBtn">बंद करें</button>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <strong>BHARAT SEVA AI</strong> • <span id="footerCopy">केवल बिहार (38 जिले) • निजी सहायता प्लेटफ़ॉर्म • Version 2.0.0-phase2</span>
+  </footer>
+
+  <script>
+    const DISTRICTS = [
+      { id:'BS-DIST-01', hi:'पटना', en:'Patna', divHi:'पटना', divEn:'Patna' },
+      { id:'BS-DIST-02', hi:'नालंदा', en:'Nalanda', divHi:'पटना', divEn:'Patna' },
+      { id:'BS-DIST-03', hi:'भोजपुर', en:'Bhojpur', divHi:'पटना', divEn:'Patna' },
+      { id:'BS-DIST-04', hi:'बक्सर', en:'Buxar', divHi:'पटना', divEn:'Patna' },
+      { id:'BS-DIST-05', hi:'रोहतास', en:'Rohtas', divHi:'पटना', divEn:'Patna' },
+      { id:'BS-DIST-06', hi:'कैमूर', en:'Kaimur', divHi:'पटना', divEn:'Patna' },
+      { id:'BS-DIST-07', hi:'गया', en:'Gaya', divHi:'मगध', divEn:'Magadh' },
+      { id:'BS-DIST-08', hi:'नवादा', en:'Nawada', divHi:'मगध', divEn:'Magadh' },
+      { id:'BS-DIST-09', hi:'औरंगाबाद', en:'Aurangabad', divHi:'मगध', divEn:'Magadh' },
+      { id:'BS-DIST-10', hi:'जहानाबाद', en:'Jehanabad', divHi:'मगध', divEn:'Magadh' },
+      { id:'BS-DIST-11', hi:'अरवल', en:'Arwal', divHi:'मगध', divEn:'Magadh' },
+      { id:'BS-DIST-12', hi:'मुजफ्फरपुर', en:'Muzaffarpur', divHi:'तिरहुत', divEn:'Tirhut' },
+      { id:'BS-DIST-13', hi:'वैशाली', en:'Vaishali', divHi:'तिरहुत', divEn:'Tirhut' },
+      { id:'BS-DIST-14', hi:'सीतामढ़ी', en:'Sitamarhi', divHi:'तिरहुत', divEn:'Tirhut' },
+      { id:'BS-DIST-15', hi:'शिवहर', en:'Sheohar', divHi:'तिरहुत', divEn:'Tirhut' },
+      { id:'BS-DIST-16', hi:'पूर्वी चंपारण', en:'East Champaran', divHi:'तिरहुत', divEn:'Tirhut' },
+      { id:'BS-DIST-17', hi:'पश्चिमी चंपारण', en:'West Champaran', divHi:'तिरहुत', divEn:'Tirhut' },
+      { id:'BS-DIST-18', hi:'सारण', en:'Saran', divHi:'सारण', divEn:'Saran' },
+      { id:'BS-DIST-19', hi:'सिवान', en:'Siwan', divHi:'सारण', divEn:'Saran' },
+      { id:'BS-DIST-20', hi:'गोपालगंज', en:'Gopalganj', divHi:'सारण', divEn:'Saran' },
+      { id:'BS-DIST-21', hi:'दरभंगा', en:'Darbhanga', divHi:'दरभंगा', divEn:'Darbhanga' },
+      { id:'BS-DIST-22', hi:'मधुबनी', en:'Madhubani', divHi:'दरभंगा', divEn:'Darbhanga' },
+      { id:'BS-DIST-23', hi:'समस्तीपुर', en:'Samastipur', divHi:'दरभंगा', divEn:'Darbhanga' },
+      { id:'BS-DIST-24', hi:'बेगूसराय', en:'Begusarai', divHi:'मुंगेर', divEn:'Munger' },
+      { id:'BS-DIST-25', hi:'खगड़िया', en:'Khagaria', divHi:'मुंगेर', divEn:'Munger' },
+      { id:'BS-DIST-26', hi:'मुंगेर', en:'Munger', divHi:'मुंगेर', divEn:'Munger' },
+      { id:'BS-DIST-27', hi:'जमुई', en:'Jamui', divHi:'मुंगेर', divEn:'Munger' },
+      { id:'BS-DIST-28', hi:'लखीसराय', en:'Lakhisarai', divHi:'मुंगेर', divEn:'Munger' },
+      { id:'BS-DIST-29', hi:'शेखपुरा', en:'Sheikhpura', divHi:'मुंगेर', divEn:'Munger' },
+      { id:'BS-DIST-30', hi:'भागलपुर', en:'Bhagalpur', divHi:'भागलपुर', divEn:'Bhagalpur' },
+      { id:'BS-DIST-31', hi:'बांका', en:'Banka', divHi:'भागलपुर', divEn:'Bhagalpur' },
+      { id:'BS-DIST-32', hi:'पूर्णिया', en:'Purnia', divHi:'पूर्णिया', divEn:'Purnia' },
+      { id:'BS-DIST-33', hi:'कटिहार', en:'Katihar', divHi:'पूर्णिया', divEn:'Purnia' },
+      { id:'BS-DIST-34', hi:'अररिया', en:'Araria', divHi:'पूर्णिया', divEn:'Purnia' },
+      { id:'BS-DIST-35', hi:'किशनगंज', en:'Kishanganj', divHi:'पूर्णिया', divEn:'Purnia' },
+      { id:'BS-DIST-36', hi:'मधेपुरा', en:'Madhepura', divHi:'कोसी', divEn:'Kosi' },
+      { id:'BS-DIST-37', hi:'सहरसा', en:'Saharsa', divHi:'कोसी', divEn:'Kosi' },
+      { id:'BS-DIST-38', hi:'सुपौल', en:'Supaul', divHi:'कोसी', divEn:'Kosi' }
+    ];
+
+    const CAT_ICONS = {
+      CERT: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 15l2 2 4-4"/></svg>',
+      SCHEME: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-6h6v6"/></svg>',
+      JOB: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/><path d="M2 13h20"/></svg>',
+      DOC: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>'
+    };
+    const CAT_CLASS = { CERT: 'ic-cert', SCHEME: 'ic-scheme', JOB: 'ic-job', DOC: 'ic-doc' };
+
+    const CATEGORIES = [
+      { id:'CERT', hi:'प्रमाण पत्र', en:'Certificates', ur:'سرٹیفکیٹس' },
+      { id:'SCHEME', hi:'योजनाएँ', en:'Schemes', ur:'اسکیمیں' },
+      { id:'JOB', hi:'जॉब / भर्ती', en:'Jobs & Forms', ur:'ملازمت / فارم' },
+      { id:'DOC', hi:'दस्तावेज़', en:'Documents', ur:'دستاویز مدد' }
+    ];
+
+    const SERVICES = [
+      {
+        id:'BS-SRV-01', cat:'CERT', featured:true,
+        title:{ hi:'जाति प्रमाण पत्र सहायता', en:'Caste Certificate', ur:'ذات سرٹیفکیٹ' },
+        short:{ hi:'पात्रता, दस्तावेज़ सूची और आवेदन मार्गदर्शन।', en:'Eligibility, documents & application steps.', ur:'اہلیت، دستاویزات اور رہنمائی۔' },
+        who:{ hi:'बिहार के पात्र निवासी जिन्हें शिक्षा, भर्ती या अन्य कार्यों हेतु जाति प्रमाण पत्र चाहिए।', en:'Eligible Bihar residents needing a caste certificate for education, jobs, or official purposes.', ur:'بہار کے اہل شہری جنہیں تعلیم یا ملازمت کے لیے ذات سرٹیفکیٹ درکار ہو۔' },
+        docs:{
+          hi:['पहचान पत्र (आधार की सामान्य प्रति / वोटर आईडी)', 'पासपोर्ट साइज फोटो', 'निवास पते का प्रमाण', 'सहायक पारिवारिक दस्तावेज़ (यदि आवश्यक हो)'],
+          en:['Identity proof copy (Aadhaar/Voter ID)', 'Passport-size photograph', 'Address/residence proof', 'Supporting family document (if applicable)'],
+          ur:['شناختی دستاویز کی نقل', 'پاسپورٹ سائز تصویر', 'رہائشی پتے کا ثبوت', 'معاون خاندانی دستاویز (اگر درکار ہو)']
+        }
+      },
+      {
+        id:'BS-SRV-02', cat:'CERT', featured:true,
+        title:{ hi:'आय प्रमाण पत्र सहायता', en:'Income Certificate', ur:'آمدنی سرٹیفکیٹ' },
+        short:{ hi:'छात्रवृत्ति व योजनाओं के लिए आय प्रमाण पत्र।', en:'Guidance for scholarships & schemes.', ur:'اسکالرشپ اور اسکیموں کے لیے رہنمائی۔' },
+        who:{ hi:'बिहार के छात्र, अभिभावक या नागरिक जिन्हें आय प्रमाण पत्र के आवेदन में सहायता चाहिए।', en:'Bihar students, parents, or citizens needing assistance with income certificates.', ur:'بہار کے طلبہ، والدین یا شہری جنہیں آمدنی سرٹیفکیٹ میں مدد چاہیے۔' },
+        docs:{
+          hi:['पहचान पत्र की प्रति', 'पासपोर्ट साइज फोटो', 'निवास पते का प्रमाण', 'परिवार की आय से संबंधित स्व-घोषणा'],
+          en:['Identity proof copy', 'Passport-size photograph', 'Address proof', 'Family income self-declaration or details'],
+          ur:['شناختی دستاویز کی نقل', 'پاسپورٹ سائز تصویر', 'پتے کا ثبوت', 'خاندانی آمدنی کا بیان']
+        }
+      },
+      {
+        id:'BS-SRV-03', cat:'CERT', featured:false,
+        title:{ hi:'निवास प्रमाण पत्र सहायता', en:'Residence Certificate', ur:'رہائش سرٹیفکیٹ' },
+        short:{ hi:'स्थानीय पते के प्रमाण पत्र की तैयारी चेकलिस्ट।', en:'Checklist for Bihar domicile certificate.', ur:'مقامی رہائشی سرٹیفکیٹ کی چیک لسٹ۔' },
+        who:{ hi:'बिहार के नागरिक जिन्हें परीक्षा, सत्यापन या योजना हेतु निवास प्रमाण पत्र चाहिए।', en:'Bihar residents needing a residence certificate for exams, verification, or schemes.', ur:'بہار کے رہائشی جنہیں امتحان یا اسکیم کے لیے رہائش سرٹیفکیٹ چاہیے۔' },
+        docs:{
+          hi:['पहचान पत्र की प्रति', 'पासपोर्ट साइज फोटो', 'पते का प्रमाण (राशन कार्ड / बिजली बिल आदि)'],
+          en:['Identity proof copy', 'Passport-size photograph', 'Address proof (ration card or utility bill)'],
+          ur:['شناختی دستاویز کی نقل', 'پاسپورٹ سائز تصویر', 'پتے کا ثبوت (راشن کارڈ یا بل)']
+        }
+      },
+      {
+        id:'BS-SRV-04', cat:'CERT', featured:false,
+        title:{ hi:'जन्म / मृत्यु प्रमाण पत्र', en:'Birth / Death Certificate', ur:'پیدائش / موت سرٹیفکیٹ' },
+        short:{ hi:'नए पंजीकरण व रिकॉर्ड सुधार की जानकारी।', en:'New registration & correction guidance.', ur:'نئے اندراج اور درستگی کی معلومات۔' },
+        who:{ hi:'बिहार के परिवार जिन्हें जन्म या मृत्यु पंजीकरण प्रक्रिया समझनी हो।', en:'Families in Bihar looking to understand birth or death registration steps.', ur:'بہار کے خاندان جو پیدائش یا موت اندراج کی کارروائی سمجھنا چاہتے ہیں۔' },
+        docs:{
+          hi:['अस्पताल रिकॉर्ड या सूचना पत्र (यदि उपलब्ध हो)', 'माता-पिता या परिजन का पहचान प्रमाण', 'पते का प्रमाण पत्र'],
+          en:['Hospital record or intimation slip (if available)', 'Parent or relative ID proof', 'Address proof'],
+          ur:['اسپتال ریکارڈ یا اطلاع نامہ', 'والدین یا رشتہ دار کی شناخت', 'پتے کا ثبوت']
+        }
+      },
+      {
+        id:'BS-SRV-05', cat:'SCHEME', featured:true,
+        title:{ hi:'राशन कार्ड आवेदन / सुधार', en:'Ration Card Help', ur:'راشن کارڈ مدد' },
+        short:{ hi:'नया नाम जोड़ने, सुधार व दस्तावेज़ चेकलिस्ट।', en:'New card, member addition & update checklist.', ur:'نیا کارڈ، نام شامل کرنے یا درستگی کی مدد۔' },
+        who:{ hi:'बिहार के पात्र परिवार जिन्हें राशन कार्ड फॉर्म व दस्तावेज़ समझने हों।', en:'Eligible Bihar families seeking guidance on ration card forms and documents.', ur:'بہار کے اہل خاندان جو راشن کارڈ فارم سمجھنا چاہتے ہیں۔' },
+        docs:{
+          hi:['परिवार के सदस्यों का पहचान विवरण', 'बैंक पासबुक के प्रथम पृष्ठ की प्रति', 'निवास प्रमाण पत्र व परिवार की फोटो', 'आय/जाति प्रमाण पत्र (जहाँ लागू हो)'],
+          en:['Identity details of family members', 'Front page copy of bank passbook', 'Residence proof & family photo', 'Income/caste certificate (where applicable)'],
+          ur:['خاندان کے افراد کی شناختی تفصیل', 'بینک پاس بک کے پہلے صفحے کی نقل', 'رہائشی ثبوت اور تصویر', 'آمدنی/ذات سرٹیفکیٹ']
+        }
+      },
+      {
+        id:'BS-SRV-06', cat:'SCHEME', featured:false,
+        title:{ hi:'छात्रवृत्ति (Scholarship) मदद', en:'Scholarship Guidance', ur:'اسکالرشپ رہنمائی' },
+        short:{ hi:'स्कूल व कॉलेज छात्रों के लिए फॉर्म तैयारी।', en:'Preparation checklist for student scholarships.', ur:'طلبہ کے لیے اسکالرشپ فارم کی تیاری۔' },
+        who:{ hi:'बिहार के स्कूल/कॉलेज छात्र जो पात्र छात्रवृत्ति योजनाओं की जानकारी चाहते हैं।', en:'School and college students in Bihar seeking info on eligible scholarships.', ur:'بہار کے اسکول اور کالج طلبہ جو اسکالرشپ چاہتے ہیں۔' },
+        docs:{
+          hi:['मार्कशीट व नामांकन/बोनाफाइड प्रमाण पत्र', 'जाति, आय और निवास प्रमाण पत्र', 'छात्र के बैंक खाते का सामान्य विवरण (बिना PIN/OTP)', 'पासपोर्ट साइज फोटो'],
+          en:['Marksheet & bonafide/enrollment certificate', 'Caste, income, and residence certificates', 'Bank account basic details (no PIN/OTP)', 'Passport-size photograph'],
+          ur:['مارک شیٹ اور تعلیمی تصدیق نامہ', 'ذات، آمدنی اور رہائشی سرٹیفکیٹ', 'بینک اکاؤنٹ بنیادی تفصیل (بغیر PIN/OTP)', 'پاسپورٹ سائز تصویر']
+        }
+      },
+      {
+        id:'BS-SRV-07', cat:'SCHEME', featured:false,
+        title:{ hi:'पेंशन एवं सामाजिक सुरक्षा', en:'Pension & Welfare Info', ur:'پنشن اور سماجی بہبود' },
+        short:{ hi:'वृद्धावस्था, विधवा व दिव्यांग पेंशन जानकारी।', en:'Old-age, widow & disability pension info.', ur:'بزرگ، بیوہ اور معذور پنشن معلومات۔' },
+        who:{ hi:'बिहार के पात्र वरिष्ठ नागरिक, विधवा महिलाएँ या दिव्यांग नागरिक।', en:'Eligible senior citizens, widows, or persons with disabilities in Bihar.', ur:'بہار کے اہل بزرگ شہری، بیوہ خواتین یا معذور افراد۔' },
+        docs:{
+          hi:['आयु/पहचान प्रमाण पत्र', 'बैंक पासबुक के प्रथम पृष्ठ की प्रति', 'निवास प्रमाण पत्र व फोटो', 'संबंधित सहायक प्रमाण (यदि लागू हो)'],
+          en:['Age/identity proof', 'Bank passbook first page copy', 'Residence proof & photograph', 'Relevant supporting certificate (if applicable)'],
+          ur:['عمر اور شناخت کا ثبوت', 'بینک پاس بک کے پہلے صفحے کی نقل', 'رہائشی ثبوت اور تصویر', 'متعلقہ معاون سرٹیفکیٹ']
+        }
+      },
+      {
+        id:'BS-SRV-08', cat:'SCHEME', featured:false,
+        title:{ hi:'किसान व कृषि योजना जानकारी', en:'Farmer & Agri Schemes', ur:'کسان اور زرعی اسکیمیں' },
+        short:{ hi:'किसान पंजीकरण व कृषि योजनाओं की चेकलिस्ट।', en:'Checklist for farmer registration & schemes.', ur:'کسان رجسٹریشن اور زرعی اسکیم چیک لسٹ۔' },
+        who:{ hi:'बिहार के किसान जो पात्र कृषि योजनाओं की प्रक्रिया जानना चाहते हैं।', en:'Farmers in Bihar looking to understand eligible agriculture schemes.', ur:'بہار کے کسان جو زرعی اسکیموں کی کارروائی جاننا چاہتے ہیں۔' },
+        docs:{
+          hi:['पहचान प्रमाण पत्र की प्रति', 'खेती/ज़मीन से जुड़े दस्तावेज़ (जहाँ आवश्यक हो)', 'बैंक पासबुक की प्रति', 'सक्रिय मोबाइल नंबर'],
+          en:['Identity proof copy', 'Land/cultivation records (where required)', 'Bank passbook copy', 'Active mobile number'],
+          ur:['شناختی دستاویز کی نقل', 'زمین/کاشت کے کاغذات', 'بینک پاس بک کی نقل', 'فعال موبائل نمبر']
+        }
+      },
+      {
+        id:'BS-SRV-09', cat:'JOB', featured:true,
+        title:{ hi:'सरकारी भर्ती फॉर्म सहायता', en:'Govt Job Form Help', ur:'سرکاری بھرتی فارم' },
+        short:{ hi:'योग्यता जाँच, फोटो/सिग्नेचर साइज व फॉर्म मदद।', en:'Eligibility review, photo resize & form help.', ur:'اہلیت جانچ، تصویر سائز اور فارم مدد۔' },
+        who:{ hi:'बिहार के युवा जो प्रतियोगी परीक्षा या नौकरी का ऑनलाइन आवेदन करना चाहते हैं।', en:'Bihar youth preparing to fill competitive exam or job application forms.', ur:'بہار کے نوجوان جو امتحانی یا ملازمت کا فارم بھر رہے ہیں۔' },
+        docs:{
+          hi:['शैक्षणिक प्रमाण पत्र (10वीं/12वीं/ग्रेजुएशन)', 'फोटो व हस्ताक्षर स्कैन', 'जाति/निवास/EWS प्रमाण (यदि लागू हो)', 'ईमेल आईडी व मोबाइल नंबर'],
+          en:['Educational certificates (10th/12th/Grad)', 'Scanned photo & signature', 'Caste/residence/EWS certificate (if applicable)', 'Email ID & mobile number'],
+          ur:['تعلیمی اسناد (میٹرک/انٹر/گریجویشن)', 'اسکین تصویر اور دستخط', 'ذات/رہائش سرٹیفکیٹ', 'ای میل اور موبائل نمبر']
+        }
+      },
+      {
+        id:'BS-SRV-10', cat:'JOB', featured:false,
+        title:{ hi:'एडमिट कार्ड / रिजल्ट मदद', en:'Admit Card & Result', ur:'ایڈمٹ کارڈ / رزلٹ' },
+        short:{ hi:'प्रवेश पत्र, उत्तर कुंजी व परिणाम मार्गदर्शन।', en:'Guidance on admit cards, keys & results.', ur:'ایڈمٹ کارڈ اور رزلٹ دیکھنے میں مدد۔' },
+        who:{ hi:'छात्र जिन्हें आधिकारिक अपडेट या PDF डाउनलोड में सहायता चाहिए।', en:'Students needing help checking official exam updates or PDFs.', ur:'طلبہ جنہیں سرکاری اپڈیٹ یا PDF میں مدد چاہیے۔' },
+        docs:{
+          hi:['आवेदन संख्या / रोल नंबर (OTP/पासवर्ड नहीं)', 'परीक्षा का पूरा नाम व वर्ष'],
+          en:['Application/roll number only (no OTP/password)', 'Exam name and year'],
+          ur:['رول نمبر (OTP/پاسورڈ ہرگز نہیں)', 'امتحان کا نام اور سال']
+        }
+      },
+      {
+        id:'BS-SRV-11', cat:'DOC', featured:false,
+        title:{ hi:'रिज़्यूमे / बायोडाटा निर्माण', en:'Resume / Biodata', ur:'ریزیومے / بائیوڈیٹا' },
+        short:{ hi:'नौकरी के लिए साफ-सुथरा PDF रिज़्यूमे।', en:'Clean PDF resume formatting for job seekers.', ur:'ملازمت کے لیے صاف PDF ریزیومے۔' },
+        who:{ hi:'छात्र, फ्रेशर और कामकाजी व्यक्ति जिन्हें साफ़ CV/रिज़्यूमे चाहिए।', en:'Students, freshers & job seekers needing a clean CV/resume.', ur:'طلبہ اور امیدوار جنہیں معیاری ریزیومے بنوانا ہو۔' },
+        docs:{
+          hi:['शैक्षणिक योग्यता व पासिंग वर्ष', 'कौशल (Skills) व अनुभव (यदि हो)', 'संपर्क ईमेल/मोबाइल व वैकल्पिक फोटो'],
+          en:['Education details & passing years', 'Skills & work experience (if any)', 'Contact details & optional photo'],
+          ur:['تعلیمی قابلیت اور سال', 'مہارتیں اور تجربہ', 'رابطہ تفصیل اور اختیاری تصویر']
+        }
+      },
+      {
+        id:'BS-SRV-12', cat:'DOC', featured:false,
+        title:{ hi:'PDF व फोटो साइज सुधार', en:'PDF & Photo Resize', ur:'PDF اور فوٹو سائز' },
+        short:{ hi:'फ़ॉर्म अपलोड के लिए KB साइज व PDF मर्ज।', en:'Resize photos/docs & merge PDFs cleanly.', ur:'KB سائز درستگی اور PDF مرج۔' },
+        who:{ hi:'कोई भी नागरिक जिसे ऑनलाइन आवेदन से पहले फ़ाइल ठीक करनी हो।', en:'Anyone needing to resize photos or format PDFs before uploading.', ur:'کوئی بھی شہری جسے اپلوڈ سے پہلے فائل ٹھیک کرنی ہو۔' },
+        docs:{
+          hi:['साफ फोटो या स्कैन कॉपी', 'पोर्टल द्वारा मांगा गया आकार (KB/फॉर्मेट)'],
+          en:['Clear photo or scanned copy', 'Required file size/format (KB limit)'],
+          ur:['صاف تصویر یا اسکین نقل', 'مطلوبہ فائل سائز (KB حد)']
+        }
+      }
+    ];
+
+    const TEXT = {
+      hi: {
+        dir:'ltr', sub:'केवल बिहार • 38 जिले', badge:'बिहार डिजिटल सेवा सहायता',
+        heroTitle:'सरकारी काम, फॉर्म और जानकारी — अब साफ़ और आसान',
+        heroDesc:'सही सेवा चुनें, ज़रूरी कागज़ देखें और सेकंडों में अपना अनुरोध तैयार करें।',
+        heroPH:'सेवा खोजें (जैसे: जाति, राशन, जॉब)...',
+        tabSrv:'सेवाएँ', tabReq:'अनुरोध फ़ॉर्म', tabDist:'38 जिले', bReq:'अनुरोध',
+        popular:'लोकप्रिय सेवाएँ', allSrv:'सभी 12 सेवाएँ', searchRes:'खोज परिणाम', resetFilter:'सभी देखें',
+        showAll:(n)=>'सभी '+n+' सेवाएँ देखें', showLess:'कम दिखाएँ (केवल 4 लोकप्रिय)',
+        countSuffix:(n)=>n+' सेवाएँ', noResult:'इस खोज के लिए कोई सेवा नहीं मिली। दूसरा शब्द लिखें।',
+        t1:'कोई OTP / Password नहीं', t2:'सभी 38 बिहार जिले', t3:'हिंदी • English • اردو',
+        foldTitle:'सुरक्षा नीति और ज़रूरी सूचना',
+        secP1:'BHARAT SEVA AI किसी भी उपयोगकर्ता का Aadhaar OTP, Bank OTP, UPI PIN या Password न तो मांगता है और न ही सेव करता है।',
+        secP2:'अस्वीकरण: यह एक निजी डिजिटल सहायता प्लेटफ़ॉर्म है — यह कोई सरकारी वेबसाइट या सरकारी विभाग नहीं है।',
+        previewPill:'प्रीव्यू मोड • डेटा अभी सेव नहीं होगा',
+        reqTitle:'सेवा अनुरोध फ़ॉर्म', reqSub:'अपनी सामान्य जानकारी भरें — अगले Step में इसे Google Sheet से जोड़ा जाएगा।',
+        lblName:'पूरा नाम', phName:'उदाहरण: राजू कुमार',
+        lblPhone:'मोबाइल / WhatsApp नंबर', phPhone:'10 अंकों का मोबाइल नंबर',
+        lblDistrict:'ज़िला (केवल बिहार)', optDist:'-- बिहार का ज़िला चुनें --',
+        lblArea:'प्रखंड / गाँव (वैकल्पिक)', phArea:'अपना प्रखंड या गाँव लिखें',
+        lblService:'सेवा चुनें', optSrv:'-- सेवा चुनें --',
+        lblNotes:'आपका प्रश्न (वैकल्पिक)', phNotes:'केवल सेवा से जुड़ा सवाल लिखें',
+        hintSafe:'सुरक्षा नियम: यहाँ OTP, UPI PIN या Password कभी न लिखें।',
+        lblConsent:'मैं सहमत हूँ कि मेरी जानकारी केवल सेवा सहायता हेतु उपयोग होगी। मैं कोई OTP, PIN या Password साझा नहीं कर रहा/रही हूँ।',
+        btnSubmit:'प्रीव्यू सारांश तैयार करें', btnReset:'साफ़ करें',
+        resTitle:'प्रीव्यू सारांश तैयार', resDesc:'यह प्रीव्यू मोड है — यह डेटा किसी सर्वर या Google Sheet में सेव नहीं हुआ है।',
+        btnCopy:'कॉपी करें', copied:'कॉपी हो गया!', copyFail:'मैन्युअल कॉपी करें।',
+        errName:'कृपया सही पूरा नाम लिखें (कम से कम 2 अक्षर)।',
+        errPhone:'कृपया 10 अंकों का सही मोबाइल नंबर डालें।',
+        errDist:'कृपया बिहार का कोई एक ज़िला चुनें।',
+        errSrv:'कृपया एक सेवा चुनें।',
+        errConsent:'कृपया अनुमति (Consent) बॉक्स पर टिक करें।',
+        errSensitive:'सुरक्षा कारणों से विवरण में OTP, PIN या Password न लिखें।',
+        distTitle:'बिहार के सभी 38 जिले', distSub:'किसी भी ज़िले पर टैप करके सीधे सेवा अनुरोध शुरू करें।',
+        distPH:'ज़िला खोजें (जैसे: Patna, गया, Supaul)...', allDiv:'सभी 9 प्रमंडल',
+        distCount:(n)=>'कुल '+n+' जिले दिख रहे हैं',
+        mWho:'कौन आवेदन / सहायता ले सकता है?', mDocs:'ज़रूरी दस्तावेज़ चेकलिस्ट', mFee:'शुल्क स्थिति',
+        mFeeText:'सरकारी शुल्क: आधिकारिक पोर्टल के अनुसार (सत्यापन लंबित) | सेवा शुल्क: अभी लागू नहीं (प्रीव्यू मोड)।',
+        mSafe:'कभी भी OTP, UPI PIN या Password साझा न करें।',
+        mReq:'इस सेवा का अनुरोध करें', mClose:'बंद करें',
+        footer:'केवल बिहार (38 जिले) • निजी सहायता प्लेटफ़ॉर्म • Version 2.0.0-phase2'
+      },
+      en: {
+        dir:'ltr', sub:'Bihar Only • 38 Districts', badge:'Bihar Digital Service Desk',
+        heroTitle:'Services, Forms & Checklists — Clean & Effortless',
+        heroDesc:'Pick a service, view required documents in one tap, and prepare your request safely.',
+        heroPH:'Search service (e.g., caste, ration, job)...',
+        tabSrv:'Services', tabReq:'Request Form', tabDist:'38 Districts', bReq:'Request',
+        popular:'Popular Services', allSrv:'All 12 Services', searchRes:'Search Results', resetFilter:'View All',
+        showAll:(n)=>'View all '+n+' services', showLess:'Show less (4 popular)',
+        countSuffix:(n)=>n+' services', noResult:'No matching service found. Try a different keyword.',
+        t1:'No OTP / Password', t2:'All 38 Bihar Districts', t3:'हिंदी • English • اردو',
+        foldTitle:'Safety Policy & Important Notice',
+        secP1:'BHARAT SEVA AI never asks for or stores Aadhaar OTP, Bank OTP, UPI PIN, or plain-text passwords.',
+        secP2:'Disclaimer: This is a private digital assistance platform — not an official government website or department.',
+        previewPill:'Preview Mode • Data not saved yet',
+        reqTitle:'Service Request Form', reqSub:'Fill basic details — live Google Sheet sync will connect in the next step.',
+        lblName:'Full Name', phName:'Example: Raju Kumar',
+        lblPhone:'Mobile / WhatsApp Number', phPhone:'10-digit mobile number',
+        lblDistrict:'District (Bihar Only)', optDist:'-- Select Bihar District --',
+        lblArea:'Block / Village (Optional)', phArea:'Enter your block or village',
+        lblService:'Select Service', optSrv:'-- Select a Service --',
+        lblNotes:'Your Question (Optional)', phNotes:'Service question only',
+        hintSafe:'Safety: Never enter OTP, UPI PIN, or Password here.',
+        lblConsent:'I agree my details will be used solely for service assistance. I am not sharing any OTP, PIN, or password.',
+        btnSubmit:'Generate Preview Summary', btnReset:'Clear',
+        resTitle:'Preview Summary Ready', resDesc:'Preview mode only — no data was sent to any server or saved to Google Sheets.',
+        btnCopy:'Copy Summary', copied:'Copied!', copyFail:'Please copy manually.',
+        errName:'Please enter your full name (at least 2 characters).',
+        errPhone:'Please enter a valid 10-digit mobile number.',
+        errDist:'Please select a Bihar district.',
+        errSrv:'Please select a service.',
+        errConsent:'Please check the consent box to continue.',
+        errSensitive:'For your security, do not enter OTP, PIN, or Password.',
+        distTitle:'All 38 Districts of Bihar', distSub:'Tap any district to start a service request directly.',
+        distPH:'Search district (e.g., Patna, Gaya, Supaul)...', allDiv:'All 9 Divisions',
+        distCount:(n)=>'Showing '+n+' districts',
+        mWho:'Who Can Apply / Use This?', mDocs:'Commonly Required Documents', mFee:'Fee Status',
+        mFeeText:'Govt Fee: Per official portal (pending verification) | Service Fee: Not active yet (preview mode).',
+        mSafe:'Never share OTP, UPI PIN, or passwords for any service.',
+        mReq:'Request This Service', mClose:'Close',
+        footer:'Bihar Only (38 Districts) • Private Assistance Platform • Version 2.0.0-phase2'
+      },
+      ur: {
+        dir:'rtl', sub:'صرف بہار • 38 اضلاع', badge:'بہار ڈیجیٹل سروس ڈیسک',
+        heroTitle:'سرکاری کام، فارم اور معلومات — صاف اور آسان',
+        heroDesc:'سروس منتخب کریں، ضروری کاغذات دیکھیں اور آسانی سے اپنی درخواست تیار کریں۔',
+        heroPH:'سروس تلاش کریں (مثال: ذات، راشن، جاب)...',
+        tabSrv:'سروسز', tabReq:'درخواست فارم', tabDist:'38 اضلاع', bReq:'درخواست',
+        popular:'مقبول سروسز', allSrv:'تمام 12 سروسز', searchRes:'تلاش کے نتائج', resetFilter:'سب دیکھیں',
+        showAll:(n)=>'تمام '+n+' سروسز دیکھیں', showLess:'کم دکھائیں (4 مقبول)',
+        countSuffix:(n)=>n+' سروسز', noResult:'کوئی سروس نہیں ملی۔ کوئی دوسرا لفظ آزمائیں۔',
+        t1:'کوئی OTP / Password نہیں', t2:'بہار کے 38 اضلاع', t3:'हिंदी • English • اردو',
+        foldTitle:'سیکیورٹی پالیسی اور اہم اطلاع',
+        secP1:'BHARAT SEVA AI کسی بھی صارف کا Aadhaar OTP، Bank OTP، UPI PIN یا Password نہیں مانگتا اور نہ ہی محفوظ کرتا ہے۔',
+        secP2:'وضاحت: یہ ایک نجی ڈیجیٹل معاون پلیٹ فارم ہے — یہ کوئی سرکاری ویب سائٹ یا سرکاری محکمہ نہیں ہے۔',
+        previewPill:'پری ویو موڈ • ڈیٹا ابھی محفوظ نہیں ہوگا',
+        reqTitle:'سروس درخواست فارم', reqSub:'بنیادی تفصیل بھریں — اگلے مرحلے میں اسے Google Sheet سے جوڑا جائے گا۔',
+        lblName:'پورا نام', phName:'مثال: راجو کمار',
+        lblPhone:'موبائل / WhatsApp نمبر', phPhone:'10 ہندسوں کا موبائل نمبر',
+        lblDistrict:'ضلع (صرف بہار)', optDist:'-- بہار کا ضلع منتخب کریں --',
+        lblArea:'بلاک / گاؤں (اختیاری)', phArea:'اپنا بلاک یا گاؤں لکھیں',
+        lblService:'سروس منتخب کریں', optSrv:'-- سروس منتخب کریں --',
+        lblNotes:'آپ کا سوال (اختیاری)', phNotes:'صرف سروس سے متعلق سوال لکھیں',
+        hintSafe:'حفاظت: یہاں OTP، UPI PIN یا Password ہرگز نہ لکھیں۔',
+        lblConsent:'میں متفق ہوں کہ میری معلومات صرف سروس مدد کے لیے استعمال ہوں گی۔ میں کوئی OTP، PIN یا Password شیئر نہیں کر رہا/رہی ہوں۔',
+        btnSubmit:'پری ویو خلاصہ تیار کریں', btnReset:'صاف کریں',
+        resTitle:'پری ویو خلاصہ تیار', resDesc:'یہ پری ویو موڈ ہے — یہ ڈیٹا کسی سرور یا Google Sheet میں محفوظ نہیں ہوا ہے۔',
+        btnCopy:'کاپی کریں', copied:'کاپی ہو گیا!', copyFail:'دستی کاپی کریں۔',
+        errName:'براہ کرم اپنا درست پورا نام لکھیں (کم از کم 2 حروف)۔',
+        errPhone:'براہ کرم 10 ہندسوں کا درست موبائل نمبر درج کریں۔',
+        errDist:'براہ کرم بہار کا ضلع منتخب کریں۔',
+        errSrv:'براہ کرم ایک سروس منتخب کریں۔',
+        errConsent:'براہ کرم اجازت (Consent) باکس پر ٹک کریں۔',
+        errSensitive:'حفاظتی وجوہات کی بنا پر OTP، PIN یا Password نہ لکھیں۔',
+        distTitle:'بہار کے تمام 38 اضلاع', distSub:'کسی بھی ضلع پر ٹیپ کرکے براہ راست درخواست شروع کریں۔',
+        distPH:'ضلع تلاش کریں (مثال: Patna, Gaya)...', allDiv:'تمام 9 ڈویژن',
+        distCount:(n)=>'کل '+n+' اضلاع نظر آ رہے ہیں',
+        mWho:'کون درخواست یا مدد لے سکتا ہے؟', mDocs:'ضروری دستاویزات چیک لسٹ', mFee:'فیس کی حالت',
+        mFeeText:'سرکاری فیس: سرکاری پورٹل کے مطابق (تصدیق زیر التوا) | سروس فیس: فی الحال لاگو نہیں۔',
+        mSafe:'کبھی بھی OTP، UPI PIN یا Password شیئر نہ کریں۔',
+        mReq:'اس سروس کی درخواست کریں', mClose:'بند کریں',
+        footer:'صرف بہار (38 اضلاع) • نجی معاون پلیٹ فارم • Version 2.0.0-phase2'
+      }
+    };
+
+    let currentLang = 'hi';
+    let currentView = 'services';
+    let selectedCat = null;
+    let showAllServices = false;
+    let selectedDiv = 'ALL';
+    let activeModalServiceId = null;
+
+    const byId = (id) => document.getElementById(id);
+
+    function catLabel(catId) {
+      const c = CATEGORIES.find(x => x.id === catId);
+      return c ? c[currentLang] : catId;
+    }
+
+    function switchView(viewName) {
+      currentView = viewName;
+      document.querySelectorAll('.view-panel').forEach(p => p.classList.toggle('active', p.id === 'view-' + viewName));
+      document.querySelectorAll('[data-view]').forEach(btn => btn.classList.toggle('active', btn.dataset.view === viewName));
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderCatGrid() {
+      const grid = byId('catGrid');
+      grid.innerHTML = '';
+      const t = TEXT[currentLang];
+      CATEGORIES.forEach(cat => {
+        const count = SERVICES.filter(s => s.cat === cat.id).length;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'cat-tile' + (selectedCat === cat.id ? ' active' : '');
+        btn.innerHTML = '<div class="cat-icon ' + CAT_CLASS[cat.id] + '">' + CAT_ICONS[cat.id] + '</div>';
+        const title = document.createElement('span');
+        title.className = 'cat-tile-title';
+        title.textContent = cat[currentLang];
+        const meta = document.createElement('span');
+        meta.className = 'cat-tile-meta';
+        meta.textContent = t.countSuffix(count);
+        btn.appendChild(title);
+        btn.appendChild(meta);
+        btn.addEventListener('click', () => {
+          selectedCat = selectedCat === cat.id ? null : cat.id;
+          showAllServices = false;
+          renderCatGrid();
+          renderServices();
+        });
+        grid.appendChild(btn);
+      });
+    }
+
+    function renderServices() {
+      const t = TEXT[currentLang];
+      const q = byId('heroSearchInput').value.trim().toLowerCase();
+      byId('heroSearchClear').style.display = q ? 'inline-block' : 'none';
+
+      let list = SERVICES;
+      if (q) {
+        list = SERVICES.filter(s =>
+          s.title.hi.toLowerCase().includes(q) || s.title.en.toLowerCase().includes(q) ||
+          s.title.ur.toLowerCase().includes(q) || s.short.hi.toLowerCase().includes(q) ||
+          s.short.en.toLowerCase().includes(q) || s.cat.toLowerCase().includes(q)
+        );
+      } else if (selectedCat) {
+        list = SERVICES.filter(s => s.cat === selectedCat);
+      }
+
+      const visible = (!q && !selectedCat && !showAllServices) ? list.filter(s => s.featured) : list;
+
+      if (q) {
+        byId('srvHeading').textContent = t.searchRes + ' (' + list.length + ')';
+        byId('resetFilterBtn').style.display = 'inline-block';
+      } else if (selectedCat) {
+        byId('srvHeading').textContent = catLabel(selectedCat) + ' (' + list.length + ')';
+        byId('resetFilterBtn').style.display = 'inline-block';
+      } else {
+        byId('srvHeading').textContent = showAllServices ? t.allSrv : t.popular;
+        byId('resetFilterBtn').style.display = 'none';
+      }
+
+      const grid = byId('srvGrid');
+      grid.innerHTML = '';
+
+      if (!visible.length) {
+        const empty = document.createElement('div');
+        empty.className = 'empty-box';
+        empty.textContent = t.noResult;
+        grid.appendChild(empty);
+      } else {
+        visible.forEach(s => {
+          const card = document.createElement('button');
+          card.type = 'button';
+          card.className = 'srv-card';
+
+          const ic = document.createElement('div');
+          ic.className = 'cat-icon ' + CAT_CLASS[s.cat];
+          ic.innerHTML = CAT_ICONS[s.cat];
+
+          const body = document.createElement('div');
+          body.className = 'srv-body';
+          const title = document.createElement('div');
+          title.className = 'srv-title';
+          title.textContent = s.title[currentLang];
+          const sub = document.createElement('div');
+          sub.className = 'srv-sub';
+          sub.textContent = s.short[currentLang];
+          body.appendChild(title);
+          body.appendChild(sub);
+
+          const arr = document.createElement('div');
+          arr.className = 'srv-arrow';
+          arr.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>';
+
+          card.appendChild(ic);
+          card.appendChild(body);
+          card.appendChild(arr);
+          card.addEventListener('click', () => openModal(s.id));
+          grid.appendChild(card);
+        });
+      }
+
+      const expandWrap = byId('expandWrap');
+      expandWrap.style.display = (q || selectedCat) ? 'none' : 'block';
+      byId('toggleAllBtn').textContent = showAllServices ? t.showLess : t.showAll(SERVICES.length);
+    }
+
+    function openModal(serviceId) {
+      const s = SERVICES.find(x => x.id === serviceId);
+      if (!s) return;
+      activeModalServiceId = serviceId;
+      const t = TEXT[currentLang];
+      byId('modalCat').textContent = catLabel(s.cat) + ' • ' + s.id;
+      byId('modalTitle').textContent = s.title[currentLang];
+      byId('mLblWho').textContent = t.mWho;
+      byId('modalWho').textContent = s.who[currentLang];
+      byId('mLblDocs').textContent = t.mDocs;
+      const ul = byId('modalDocs');
+      ul.innerHTML = '';
+      s.docs[currentLang].forEach(d => {
+        const li = document.createElement('li');
+        li.textContent = d;
+        ul.appendChild(li);
+      });
+      byId('mLblFee').textContent = t.mFee;
+      byId('modalFee').textContent = t.mFeeText;
+      byId('modalSafe').textContent = t.mSafe;
+      byId('modalRequestBtn').textContent = t.mReq;
+      byId('modalCancelBtn').textContent = t.mClose;
+      byId('serviceModal').classList.add('open');
+    }
+
+    function closeModal() { byId('serviceModal').classList.remove('open'); }
+
+    function populateFormSelects() {
+      const t = TEXT[currentLang];
+      const distSel = byId('inpDistrict');
+      const prevDist = distSel.value;
+      distSel.innerHTML = '';
+      const defD = document.createElement('option');
+      defD.value = '';
+      defD.textContent = t.optDist;
+      distSel.appendChild(defD);
+      DISTRICTS.forEach(d => {
+        const opt = document.createElement('option');
+        opt.value = d.id;
+        opt.textContent = (currentLang === 'hi' ? d.hi + ' (' + d.en + ')' : d.en) + ' — ' + d.id;
+        distSel.appendChild(opt);
+      });
+      if (prevDist) distSel.value = prevDist;
+
+      const srvSel = byId('inpService');
+      const prevSrv = srvSel.value;
+      srvSel.innerHTML = '';
+      const defS = document.createElement('option');
+      defS.value = '';
+      defS.textContent = t.optSrv;
+      srvSel.appendChild(defS);
+      SERVICES.forEach(s => {
+        const opt = document.createElement('option');
+        opt.value = s.id;
+        opt.textContent = s.title[currentLang] + ' (' + s.id + ')';
+        srvSel.appendChild(opt);
+      });
+      if (prevSrv) srvSel.value = prevSrv;
+    }
+
+    function renderDivChips() {
+      const wrap = byId('divChips');
+      wrap.innerHTML = '';
+      const allBtn = document.createElement('button');
+      allBtn.type = 'button';
+      allBtn.className = 'div-chip' + (selectedDiv === 'ALL' ? ' active' : '');
+      allBtn.textContent = TEXT[currentLang].allDiv;
+      allBtn.addEventListener('click', () => { selectedDiv = 'ALL'; renderDivChips(); renderDistricts(); });
+      wrap.appendChild(allBtn);
+
+      [...new Set(DISTRICTS.map(d => d.divEn))].forEach(divEn => {
+        const sample = DISTRICTS.find(d => d.divEn === divEn);
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'div-chip' + (selectedDiv === divEn ? ' active' : '');
+        btn.textContent = currentLang === 'hi' ? sample.divHi : divEn;
+        btn.addEventListener('click', () => { selectedDiv = divEn; renderDivChips(); renderDistricts(); });
+        wrap.appendChild(btn);
+      });
+    }
+
+    function renderDistricts() {
+      const q = byId('distSearch').value.trim().toLowerCase();
+      const list = DISTRICTS.filter(d =>
+        (selectedDiv === 'ALL' || d.divEn === selectedDiv) &&
+        (!q || d.hi.toLowerCase().includes(q) || d.en.toLowerCase().includes(q) || d.divEn.toLowerCase().includes(q) || d.divHi.toLowerCase().includes(q))
+      );
+      byId('distCount').textContent = TEXT[currentLang].distCount(list.length);
+      const grid = byId('distGrid');
+      grid.innerHTML = '';
+      list.forEach(d => {
+        const card = document.createElement('button');
+        card.type = 'button';
+        card.className = 'dist-card';
+        const strong = document.createElement('strong');
+        strong.textContent = currentLang === 'hi' ? d.hi : d.en;
+        if (currentLang === 'ur') strong.dir = 'ltr';
+        const span = document.createElement('span');
+        span.textContent = (currentLang === 'hi' ? d.divHi : d.divEn) + ' • ' + d.id;
+        span.dir = 'ltr';
+        card.appendChild(strong);
+        card.appendChild(span);
+        card.addEventListener('click', () => { byId('inpDistrict').value = d.id; switchView('request'); });
+        grid.appendChild(card);
+      });
+    }
+
+    function applyLang(lang) {
+      currentLang = lang;
+      const t = TEXT[lang];
+      document.documentElement.lang = lang;
+      document.documentElement.dir = t.dir;
+      byId('brandSub').textContent = t.sub;
+      byId('heroBadge').textContent = t.badge;
+      byId('heroTitle').textContent = t.heroTitle;
+      byId('heroDesc').textContent = t.heroDesc;
+      byId('heroSearchInput').placeholder = t.heroPH;
+      byId('tabSrvLbl').textContent = t.tabSrv;
+      byId('tabReqLbl').textContent = t.tabReq;
+      byId('tabDistLbl').textContent = t.tabDist;
+      byId('bSrvLbl').textContent = t.tabSrv;
+      byId('bReqLbl').textContent = t.bReq;
+      byId('bDistLbl').textContent = t.tabDist;
+      byId('resetFilterBtn').textContent = t.resetFilter;
+      byId('t1').textContent = t.t1; byId('t2').textContent = t.t2; byId('t3').textContent = t.t3;
+      byId('foldTitle').textContent = t.foldTitle; byId('secP1').textContent = t.secP1; byId('secP2').textContent = t.secP2;
+      byId('previewPill').textContent = t.previewPill; byId('reqTitle').textContent = t.reqTitle; byId('reqSub').textContent = t.reqSub;
+      byId('lblName').textContent = t.lblName; byId('inpName').placeholder = t.phName;
+      byId('lblPhone').textContent = t.lblPhone; byId('inpPhone').placeholder = t.phPhone;
+      byId('lblDistrict').textContent = t.lblDistrict;
+      byId('lblArea').textContent = t.lblArea; byId('inpArea').placeholder = t.phArea;
+      byId('lblService').textContent = t.lblService;
+      byId('lblNotes').textContent = t.lblNotes; byId('inpNotes').placeholder = t.phNotes;
+      byId('hintSafe').textContent = t.hintSafe; byId('lblConsent').textContent = t.lblConsent;
+      byId('btnSubmit').textContent = t.btnSubmit; byId('btnReset').textContent = t.btnReset;
+      byId('resTitle').textContent = t.resTitle; byId('resDesc').textContent = t.resDesc; byId('btnCopySummary').textContent = t.btnCopy;
+      byId('distTitle').textContent = t.distTitle; byId('distSub').textContent = t.distSub; byId('distSearch').placeholder = t.distPH;
+      byId('footerCopy').textContent = t.footer;
+
+      document.querySelectorAll('.lang-btn').forEach(b => b.classList.toggle('active', b.dataset.lang === lang));
+      renderCatGrid();
+      renderServices();
+      populateFormSelects();
+      renderDivChips();
+      renderDistricts();
+    }
+
+    function showError(msg) {
+      const box = byId('formError');
+      box.textContent = msg;
+      box.style.display = 'block';
+      byId('formResult').style.display = 'none';
+    }
+
+    function handleSubmit(e) {
+      e.preventDefault();
+      const t = TEXT[currentLang];
+      const name = byId('inpName').value.trim();
+      const phone = byId('inpPhone').value.replace(/\D/g, '');
+      const distId = byId('inpDistrict').value;
+      const area = byId('inpArea').value.trim();
+      const srvId = byId('inpService').value;
+      const notes = byId('inpNotes').value.trim();
+      const consent = byId('inpConsent').checked;
+
+      if (name.length < 2) return showError(t.errName);
+      if (!/^[6-9]\d{9}$/.test(phone)) return showError(t.errPhone);
+      if (!distId) return showError(t.errDist);
+      if (!srvId) return showError(t.errSrv);
+      if (!consent) return showError(t.errConsent);
+      if (/(?:\b(?:otp|password|passcode|upi\s*pin|atm\s*pin|cvv|mpin)\b|ओटीपी|पासवर्ड|यूपीआई\s*पिन|او ٹی پی|پاسورڈ)/i.test(notes)) return showError(t.errSensitive);
+
+      byId('formError').style.display = 'none';
+      const dist = DISTRICTS.find(d => d.id === distId);
+      const srv = SERVICES.find(s => s.id === srvId);
+      const ref = 'PREVIEW-' + String(Date.now()).slice(-6);
+      const lines = [
+        'BHARAT SEVA AI (Preview - NOT Saved Online)',
+        'Ref: ' + ref,
+        'Language: ' + currentLang.toUpperCase(),
+        'Name: ' + name,
+        'Mobile: ' + phone,
+        'State: Bihar',
+        'District: ' + dist.en + ' (' + dist.id + ')',
+        'Area: ' + (area || '-'),
+        'Service: ' + srv.title.en + ' (' + srv.id + ')',
+        'Notes: ' + (notes || '-'),
+        'Consent: YES'
+      ];
+      byId('resSummary').textContent = lines.join('\n');
+      byId('copyStatus').textContent = '';
+      byId('formResult').style.display = 'block';
+      byId('formResult').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    byId('brandHome').addEventListener('click', (e) => {
+      e.preventDefault();
+      selectedCat = null;
+      byId('heroSearchInput').value = '';
+      renderCatGrid();
+      renderServices();
+      switchView('services');
+    });
+    document.querySelectorAll('.lang-btn').forEach(btn => btn.addEventListener('click', () => applyLang(btn.dataset.lang)));
+    document.querySelectorAll('[data-view]').forEach(btn => btn.addEventListener('click', () => switchView(btn.dataset.view)));
+    byId('heroSearchInput').addEventListener('input', () => { if (currentView !== 'services') switchView('services'); renderServices(); });
+    byId('heroSearchClear').addEventListener('click', () => { byId('heroSearchInput').value = ''; renderServices(); });
+    byId('resetFilterBtn').addEventListener('click', () => { selectedCat = null; byId('heroSearchInput').value = ''; renderCatGrid(); renderServices(); });
+    byId('toggleAllBtn').addEventListener('click', () => { showAllServices = !showAllServices; renderServices(); });
+    byId('distSearch').addEventListener('input', renderDistricts);
+    byId('modalClose').addEventListener('click', closeModal);
+    byId('modalCancelBtn').addEventListener('click', closeModal);
+    byId('serviceModal').addEventListener('click', (e) => { if (e.target === byId('serviceModal')) closeModal(); });
+    byId('modalRequestBtn').addEventListener('click', () => { if (activeModalServiceId) byId('inpService').value = activeModalServiceId; closeModal(); switchView('request'); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeModal(); });
+    byId('inpPhone').addEventListener('input', (e) => { e.target.value = e.target.value.replace(/\D/g, '').slice(0, 10); });
+    byId('inquiryForm').addEventListener('submit', handleSubmit);
+    byId('inquiryForm').addEventListener('reset', () => { byId('formError').style.display = 'none'; byId('formResult').style.display = 'none'; byId('copyStatus').textContent = ''; });
+    byId('btnCopySummary').addEventListener('click', async () => {
+      const text = byId('resSummary').textContent;
+      try {
+        await navigator.clipboard.writeText(text);
+        byId('copyStatus').textContent = TEXT[currentLang].copied;
+      } catch (err) {
+        try {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.focus();
+          ta.select();
+          const ok = document.execCommand('copy');
+          document.body.removeChild(ta);
+          byId('copyStatus').textContent = ok ? TEXT[currentLang].copied : TEXT[currentLang].copyFail;
+        } catch (e2) {
+          byId('copyStatus').textContent = TEXT[currentLang].copyFail;
+        }
+      }
+    });
+
+    applyLang('hi');
+  </script>
+</body>
+</html>
